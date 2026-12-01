@@ -1,0 +1,70 @@
+{
+  "version": "1.0.0",
+  "project": "SkillForge Technologies — 3D Virtual Campus",
+  "preservedAssets": [
+    {
+      "id": "visitor-avatar",
+      "path": "/models/Soldier.glb",
+      "type": "character",
+      "license": "Three.js / Mixamo",
+      "status": "integrated",
+      "notes": "Preserved visitor avatar with Idle/Walk/Run animations."
+    }
+  ],
+  "requiredExternalAssets": [
+    {
+      "id": "office-desk-modern",
+      "targetPath": "/assets/furniture/office-desk-modern.glb",
+      "category": "furniture",
+      "intendedUse": "5 Software Engineering Workstations",
+      "recommendedSource": "Poly Haven / Sketchfab (CC0)",
+      "optimization": "Draco + KTX2",
+      "status": "pending_external_download"
+    },
+    {
+      "id": "ergonomic-office-chair",
+      "targetPath": "/assets/furniture/ergonomic-chair.glb",
+      "category": "furniture",
+      "intendedUse": "Developer & Conference Seating",
+      "recommendedSource": "Poly Haven / Sketchfab (CC0)",
+      "optimization": "Draco + InstancedMesh",
+      "status": "pending_external_download"
+    },
+    {
+      "id": "dual-monitor-setup",
+      "targetPath": "/assets/monitors/dual-monitor.glb",
+      "category": "monitors",
+      "intendedUse": "Workstations 01-05 with CanvasTexture UI screens",
+      "recommendedSource": "Sketchfab / BlenderKit (CC0)",
+      "optimization": "Draco",
+      "status": "pending_external_download"
+    },
+    {
+      "id": "developer-seated-rigged",
+      "targetPath": "/assets/characters/developer-seated.glb",
+      "category": "characters",
+      "intendedUse": "Seated developers with Mixamo typing/mouse animations",
+      "recommendedSource": "Mixamo / ReadyPlayerMe",
+      "optimization": "Draco + SkinnedMesh",
+      "status": "pending_external_download"
+    },
+    {
+      "id": "indoor-potted-plant",
+      "targetPath": "/assets/environment/indoor-plant.glb",
+      "category": "environment",
+      "intendedUse": "Studio aisle & corner greenery",
+      "recommendedSource": "Poly Haven (CC0)",
+      "optimization": "Draco + InstancedMesh",
+      "status": "pending_external_download"
+    },
+    {
+      "id": "studio-daylight-hdri",
+      "targetPath": "/assets/hdris/office-daylight-1k.hdr",
+      "category": "hdris",
+      "intendedUse": "Natural daylight reflections & IBL",
+      "recommendedSource": "Poly Haven (CC0)",
+      "optimization": "1K EXR/HDR",
+      "status": "pending_external_download"
+    }
+  ]
+}

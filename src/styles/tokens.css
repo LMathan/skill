@@ -1,0 +1,55 @@
+:root {
+  /* Brand Palette */
+  --sf-navy: #0f172a;
+  --sf-navy-ink: #172b3a;
+  --sf-surface-warm: #faf8f5;
+  --sf-surface-white: #ffffff;
+  --sf-blue: #2563eb;
+  --sf-cyan: #0ea5e9;
+  --sf-cyan-glow: #38bdf8;
+  --sf-violet: #7c3aed;
+  --sf-wood: #b45309;
+  --sf-border: #e2e8f0;
+
+  /* Radii & Shadows */
+  --sf-radius-card: 1.5rem;
+  --sf-radius-pill: 9999px;
+  --sf-shadow-panel: 0 18px 42px rgba(15, 23, 42, 0.12);
+  --sf-shadow-cta: 0 10px 26px rgba(37, 99, 235, 0.3);
+
+  /* Animation */
+  --sf-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --sf-duration: 240ms;
+}
+
+.sf-glass-panel {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: var(--sf-radius-card);
+  box-shadow: var(--sf-shadow-panel);
+  backdrop-filter: blur(16px);
+  color: var(--sf-navy-ink);
+}
+
+.sf-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: var(--sf-radius-pill);
+  background: linear-gradient(90deg, var(--sf-blue), var(--sf-cyan));
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: var(--sf-shadow-cta);
+  transition: transform var(--sf-duration) var(--sf-ease),
+    box-shadow var(--sf-duration) var(--sf-ease);
+}
+
+.sf-btn-primary:hover {
+  transform: translateY(-1px) scale(1.02);
+}
+
+.sf-btn-primary:focus-visible {
+  outline: 2px solid var(--sf-cyan-glow);
+  outline-offset: 2px;
+}
