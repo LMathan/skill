@@ -315,15 +315,15 @@ export function VirtualOfficeHUD({
       {activeService && !exploreMode && (
         <aside
           aria-label="Service command card"
-          className={`fixed bottom-16 left-3 right-3 md:bottom-auto md:top-1/2 md:-translate-y-1/2 z-40 md:w-[400px] md:max-w-md pointer-events-auto transition-all duration-500 ease-out ${
+          className={`fixed bottom-3 left-3 right-3 md:bottom-auto md:top-1/2 md:-translate-y-1/2 z-40 md:w-[400px] md:max-w-md pointer-events-auto transition-all duration-500 ease-out ${
             activeService.deskSide === "left"
               ? "md:left-auto md:right-8"
               : "md:right-auto md:left-8"
           }`}
         >
-          <div className="rounded-3xl border border-[#2563EB]/30 bg-white/95 p-6 sm:p-7 shadow-[0_20px_45px_rgba(37,99,235,0.12)] backdrop-blur-xl text-[#172B3A] ring-1 ring-black/5">
+          <div className="rounded-2xl md:rounded-3xl border border-[#2563EB]/30 bg-white/95 p-3.5 md:p-7 shadow-[0_20px_45px_rgba(37,99,235,0.12)] backdrop-blur-xl text-[#172B3A] ring-1 ring-black/5">
             {/* Header / Active Node Status */}
-            <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-3.5">
+            <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-2 md:pb-3.5">
               <div className="flex items-center gap-2">
                 <span
                   className="h-2.5 w-2.5 rounded-full animate-ping"
@@ -339,17 +339,17 @@ export function VirtualOfficeHUD({
             </div>
 
             {/* Service Title */}
-            <h3 className="mt-4 text-xl sm:text-2xl font-black text-[#172B3A] tracking-tight">
+            <h3 className="mt-2.5 md:mt-4 text-base md:text-2xl font-black text-[#172B3A] tracking-tight">
               {activeService.title}
             </h3>
 
             {/* Exact Tagline requested by user */}
-            <p className="mt-2 text-xs sm:text-sm font-semibold text-[#2563EB] leading-snug">
+            <p className="mt-1 md:mt-2 text-xs md:text-sm font-semibold text-[#2563EB] leading-snug line-clamp-2 md:line-clamp-none">
               {activeService.tagline}
             </p>
 
-            {/* Detailed Description */}
-            <p className="mt-2.5 text-xs text-[#526B7A] leading-relaxed">
+            {/* Detailed Description (Desktop only) */}
+            <p className="hidden md:block mt-2.5 text-xs text-[#526B7A] leading-relaxed">
               {activeService.details}
             </p>
 

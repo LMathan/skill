@@ -110,7 +110,7 @@ export function ContactLoungeModal({
       aria-label="Contact SkillForge"
       className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F172A]/60 p-4 sm:p-6 backdrop-blur-md"
     >
-      <div className="relative w-full max-w-3xl overflow-hidden rounded-3xl border border-[#38BDF8]/30 bg-[#0F172A]/95 text-white shadow-2xl">
+      <div className="relative w-full max-w-3xl max-h-[88vh] overflow-y-auto rounded-3xl border border-[#38BDF8]/30 bg-[#0F172A]/95 text-white shadow-2xl">
         <button
           type="button"
           onClick={onClose}
