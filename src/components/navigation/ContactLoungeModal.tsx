@@ -79,15 +79,16 @@ export function ContactLoungeModal({
     setSubmitting(true);
     setSubmitResult(null);
     try {
-      const res = await fetch("/api/contact", {
+      const res = await fetch("/api/book-call", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name: fullName.trim() || email.split("@")[0],
+          fullName: fullName.trim() || email.split("@")[0],
           email: email.trim(),
-          phone: phone.trim() || undefined,
-          service,
-          message: `Discovery Call Request — Date: ${selectedDate.toDateString()}, Time: ${selectedSlot} (IST)`,
+          mobileNumber: phone.trim() || undefined,
+          serviceCategory: service,
+          date: selectedDate.toDateString(),
+          slot: selectedSlot,
         }),
       });
       if (res.ok) {
