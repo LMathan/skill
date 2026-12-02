@@ -5,6 +5,7 @@ import { Canvas } from "@react-three/fiber";
 import * as THREE from "three";
 import { VirtualOfficeScene } from "@/three/office/VirtualOfficeScene";
 import { OfficeCameraRig } from "@/three/camera/OfficeCameraRig";
+import { getAtmosphereConfigForMode, type TimeOfDay } from "@/three/utils/timeOfDay";
 import { WebGLFallback } from "@/three/canvas/WebGLFallback";
 import { useWebGLSupport } from "@/hooks/useWebGLSupport";
 import { useDeviceTier } from "@/hooks/useDeviceTier";
@@ -17,6 +18,7 @@ interface PersistentStageProps {
   onSelectHotspot?: (hotspotId: string) => void;
   onSelectProduct?: (productId: string) => void;
   onSceneReady?: () => void;
+  timeMode?: TimeOfDay | "auto";
 }
 
 export default function PersistentStage({
@@ -26,6 +28,7 @@ export default function PersistentStage({
   onSelectHotspot,
   onSelectProduct,
   onSceneReady,
+  timeMode = "auto",
 }: PersistentStageProps) {
   const webglSupported = useWebGLSupport();
   const deviceTier = useDeviceTier();
@@ -69,8 +72,8 @@ export default function PersistentStage({
           toneMappingExposure: 1.05,
         }}
       >
-        <color attach="background" args={["#F7F8F5"]} />
-        <fog attach="fog" args={["#F7F8F5", 18, 70]} />
+        <color attach="background" args={[getAtmosphereConfigForMode(timeMode).skyColor]} />
+        <fog attach="fog" args={[getAtmosphereConfigForMode(timeMode).fogColor, 18, 70]} />
 
         {/* Cinematic Camera Rig with Scroll & Explore Controls */}
         <OfficeCameraRig
@@ -90,6 +93,7 @@ export default function PersistentStage({
             onSelectHotspot={onSelectHotspot}
             onSelectProduct={onSelectProduct}
             onSceneReady={onSceneReady}
+            timeMode={timeMode}
           />
         </Suspense>
       </Canvas>

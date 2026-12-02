@@ -163,25 +163,6 @@ export function VirtualOfficeHUD({
       {/* 3. TOP-RIGHT: GAME CONTROLS & MENU CLUSTER                    */}
       {/* ------------------------------------------------------------- */}
       <div className="fixed top-5 right-6 z-40 flex items-center gap-2.5">
-        {/* Sound Toggle */}
-        <button
-          type="button"
-          onClick={() => setSoundEnabled((prev) => !prev)}
-          className={`flex h-10 w-10 items-center justify-center rounded-full border bg-white/90 shadow-sm backdrop-blur-md transition-all cursor-pointer ${
-            soundEnabled
-              ? "border-[#218C83] text-[#218C83]"
-              : "border-[#E5E9E7] text-[#526B7A] hover:text-[#172B3A]"
-          }`}
-          title={soundEnabled ? "Mute Ambient Sound" : "Enable Ambient Sound"}
-          aria-label="Toggle sound"
-        >
-          {soundEnabled ? (
-            <Volume2 className="h-4 w-4" />
-          ) : (
-            <VolumeX className="h-4 w-4" />
-          )}
-        </button>
-
         {/* Global Contact Us Button */}
         <button
           type="button"

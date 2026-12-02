@@ -2,9 +2,11 @@
 
 import React from "react";
 import { Text, useTexture } from "@react-three/drei";
+import { getAtmosphereConfig } from "@/three/utils/timeOfDay";
 
-export function CampusBuilding() {
+export function CampusBuilding({ lightsOn: lightsOnProp }: { lightsOn?: boolean }) {
   const logoMarkTexture = useTexture("/logo/logo-mark.png");
+  const lightsOn = lightsOnProp ?? getAtmosphereConfig().lightsOn;
 
   return (
     <group position={[0, 0, 0]}>
@@ -239,6 +241,83 @@ export function CampusBuilding() {
           </Text>
         </group>
       ))}
+
+      {/* ----------------------------------------------------------- */}
+      {/* 5. PLAZA COMPOUND WALLS, ENTRANCE GATE & REAL-TIME LIGHTS   */}
+      {/* ----------------------------------------------------------- */}
+      <group>
+            {/* Left & Right Compound Walls (x = ±12.5, z = 2 to 18.2) */}
+            {[-12.5, 12.5].map((wx) => (
+              <group key={wx} position={[wx, 0, 10.1]}>
+                {/* Main Perimeter Wall */}
+                <mesh position={[0, 1.0, 0]}>
+                  <boxGeometry args={[0.32, 2.0, 16.2]} />
+                  <meshStandardMaterial color="#E2E8F0" roughness={0.65} />
+                </mesh>
+                {/* Top Dark Slate Coping */}
+                <mesh position={[0, 2.04, 0]}>
+                  <boxGeometry args={[0.42, 0.08, 16.3]} />
+                  <meshStandardMaterial color="#334155" roughness={0.45} />
+                </mesh>
+                {/* Wall Pillars + Warm Glowing Lanterns */}
+                {[-6.5, -1.5, 3.5, 8.0].map((pz) => (
+                  <group key={pz} position={[0, 0, pz]}>
+                    <mesh position={[0, 1.15, 0]}>
+                      <boxGeometry args={[0.52, 2.3, 0.52]} />
+                      <meshStandardMaterial color="#CBD5E1" roughness={0.55} />
+                    </mesh>
+                    <mesh position={[0, 2.42, 0]}>
+                      <boxGeometry args={[0.3, 0.22, 0.3]} />
+                      <meshStandardMaterial
+                        color={lightsOn ? "#FEF3C7" : "#94A3B8"}
+                        emissive={lightsOn ? "#FDE68A" : "#000000"}
+                        emissiveIntensity={lightsOn ? 2.4 : 0}
+                        toneMapped={false}
+                      />
+                    </mesh>
+                  </group>
+                ))}
+              </group>
+            ))}
+
+            {/* Front Compound Wall Wings & Main Entrance Gate (z = 18.2) */}
+            {[-7.55, 7.55].map((gx) => (
+              <group key={gx} position={[gx, 0, 18.2]}>
+                <mesh position={[0, 1.0, 0]}>
+                  <boxGeometry args={[9.9, 2.0, 0.32]} />
+                  <meshStandardMaterial color="#E2E8F0" roughness={0.65} />
+                </mesh>
+                <mesh position={[0, 2.04, 0]}>
+                  <boxGeometry args={[10.0, 0.08, 0.42]} />
+                  <meshStandardMaterial color="#334155" roughness={0.45} />
+                </mesh>
+              </group>
+            ))}
+
+            {/* Main Entrance Gate Pillars (x = ±2.6, z = 18.2) */}
+            {[-2.6, 2.6].map((px) => (
+              <group key={px} position={[px, 0, 18.2]}>
+                <mesh position={[0, 1.4, 0]}>
+                  <boxGeometry args={[0.65, 2.8, 0.65]} />
+                  <meshStandardMaterial color="#1E293B" roughness={0.4} metalness={0.2} />
+                </mesh>
+                <mesh position={[0, 2.95, 0]}>
+                  <sphereGeometry args={[0.2, 16, 16]} />
+                  <meshStandardMaterial
+                    color={lightsOn ? "#FEF3C7" : "#CBD5E1"}
+                    emissive={lightsOn ? "#FDE68A" : "#000000"}
+                    emissiveIntensity={lightsOn ? 2.6 : 0}
+                    toneMapped={false}
+                  />
+                </mesh>
+              </group>
+            ))}
+
+            {/* Single Lightweight Plaza Warm Glow Light */}
+            {lightsOn && (
+              <pointLight position={[0, 3.2, 10.0]} intensity={1.8} distance={22} color="#FDE68A" />
+            )}
+          </group>
     </group>
   );
 }

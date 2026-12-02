@@ -8,13 +8,14 @@ import { Landscape } from "./exterior/Landscape";
 
 interface BuildingExteriorProps {
   deviceTier?: DeviceTier;
+  lightsOn?: boolean;
 }
 
-export function BuildingExterior({ deviceTier: _deviceTier }: BuildingExteriorProps) {
+export function BuildingExterior({ deviceTier: _deviceTier, lightsOn }: BuildingExteriorProps) {
   return (
     <group position={[0, 0, 0]}>
-      <CampusBuilding />
-      <Walkway />
+      <CampusBuilding lightsOn={lightsOn} />
+      <Walkway lightsOn={lightsOn} />
       <Landscape />
     </group>
   );

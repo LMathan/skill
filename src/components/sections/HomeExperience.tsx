@@ -7,6 +7,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { CinematicPreloader } from "@/components/preloader/CinematicPreloader";
 import { VirtualOfficeHUD } from "@/components/navigation/VirtualOfficeHUD";
+import type { TimeOfDay } from "@/three/utils/timeOfDay";
 import { WebGLFallback } from "@/three/canvas/WebGLFallback";
 import { VIRTUAL_OFFICE_SCENES, OfficeSceneConfig, OfficeHotspot } from "@/data/virtualOffice";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
@@ -28,6 +29,7 @@ export function HomeExperience() {
   const [preloaderActive, setPreloaderActive] = useState(true);
   const [sceneReady, setSceneReady] = useState(false);
   const [exploreMode, setExploreMode] = useState(false);
+  const [timeMode, setTimeMode] = useState<TimeOfDay | "auto">("auto");
   const [currentScene, setCurrentScene] = useState<OfficeSceneConfig>(VIRTUAL_OFFICE_SCENES[0]);
   const [activeHotspot, setActiveHotspot] = useState<OfficeHotspot | null>(null);
   const reducedMotion = useReducedMotion();
@@ -173,10 +175,38 @@ export function HomeExperience() {
         />
       )}
 
+      {/* Time-of-Day Tester Dropdown */}
+      {!preloaderActive && (
+        <div className="fixed top-24 left-6 z-40">
+          <select
+            aria-label="Test Time of Day"
+            value={timeMode}
+            onChange={(e) => {
+              const nextMode = e.target.value as TimeOfDay | "auto";
+              setSceneReady(false);
+              setPreloaderActive(true);
+              requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                  setTimeMode(nextMode);
+                });
+              });
+            }}
+            className="rounded-full border border-slate-200/80 bg-white/90 px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-md backdrop-blur-md cursor-pointer focus:outline-none"
+          >
+            <option value="auto">Time: Auto (System)</option>
+            <option value="morning">Morning (Warm + Lights)</option>
+            <option value="afternoon">Afternoon (Sunny)</option>
+            <option value="evening">Evening (Sunset + Lights)</option>
+            <option value="night">Night (Moon + Lights)</option>
+          </select>
+        </div>
+      )}
+
       {/* 2. Persistent 3D Virtual Headquarters Scene & Camera */}
       <PersistentStage
         scrollProgressRef={scrollProgressRef}
         exploreMode={exploreMode}
+        timeMode={timeMode}
         onExitExplore={() => setExploreMode(false)}
         onSceneReady={() => setSceneReady(true)}
         onSelectHotspot={handleSelectHotspot}

@@ -4,7 +4,7 @@ import React, { useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
-export function Walkway() {
+export function Walkway({ lightsOn = false }: { lightsOn?: boolean }) {
   const chevronGroupRef = useRef<THREE.Group>(null);
 
   // Procedural stone-tile PBR texture
@@ -117,7 +117,12 @@ export function Walkway() {
               </mesh>
               <mesh position={[0, 0.56, 0]}>
                 <boxGeometry args={[0.15, 0.12, 0.15]} />
-                <meshBasicMaterial color="#FEF3C7" />
+                <meshStandardMaterial
+                  color={lightsOn ? "#FEF3C7" : "#CBD5E1"}
+                  emissive={lightsOn ? "#FDE68A" : "#000000"}
+                  emissiveIntensity={lightsOn ? 3.2 : 0}
+                  toneMapped={false}
+                />
               </mesh>
             </group>
           ))}

@@ -1,7 +1,10 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
+import { Stars, useTexture } from "@react-three/drei";
+import * as THREE from "three";
+import { getAtmosphereConfigForMode, type TimeOfDay } from "@/three/utils/timeOfDay";
 import { Environment, ContactShadows } from "@react-three/drei";
 import { BuildingExterior } from "./BuildingExterior";
 import { EntranceAndDoors } from "./EntranceAndDoors";
@@ -20,6 +23,7 @@ interface VirtualOfficeSceneProps {
   onSelectHotspot?: (hotspotId: string) => void;
   onSelectProduct?: (productId: string) => void;
   onSceneReady?: () => void;
+  timeMode?: TimeOfDay | "auto";
 }
 
 export function VirtualOfficeScene({
@@ -28,9 +32,14 @@ export function VirtualOfficeScene({
   onSelectHotspot,
   onSelectProduct,
   onSceneReady,
+  timeMode = "auto",
 }: VirtualOfficeSceneProps) {
   const readyFiredRef = useRef(false);
   const frameCountRef = useRef(0);
+  useEffect(() => {
+    readyFiredRef.current = false;
+    frameCountRef.current = 0;
+  }, [timeMode]);
   useFrame(() => {
     if (readyFiredRef.current) return;
     frameCountRef.current += 1;
@@ -41,20 +50,64 @@ export function VirtualOfficeScene({
       onSceneReady?.();
     }
   });
+  const atmosphere = useMemo(() => getAtmosphereConfigForMode(timeMode), [timeMode]);
+  const skyTextures = useTexture({
+    morning: "/sky/morning.png",
+    afternoon: "/sky/afternoon.png",
+    evening: "/sky/evening.png",
+    night: "/sky/night.png",
+  });
+
   return (
     <group>
       {/* ------------------------------------------------------------- */}
-      {/* GLOBAL ARCHITECTURAL DAYLIGHTING & SUN ILLUMINATION          */}
+      {/* GLOBAL REAL-TIME DAYLIGHTING / NIGHT ATMOSPHERE               */}
       {/* ------------------------------------------------------------- */}
-      {/* Bright Natural Ambient Daylight */}
-      <ambientLight color="#FFFFFF" intensity={1.2} />
+      <ambientLight color={atmosphere.ambientColor} intensity={atmosphere.ambientIntensity} />
 
-      {/* Main Directional Sun Light (Warm White Daylight) */}
+      {/* Main Directional Sun / Moon Light */}
       <directionalLight
-        position={[10, 22, 14]}
-        intensity={1.65}
-        color="#FFFDF7"
+        position={atmosphere.sunPosition}
+        intensity={atmosphere.sunIntensity}
+        color={atmosphere.sunColor}
       />
+
+      {/* Real Sky Dome for Morning / Afternoon / Evening / Night */}
+      <mesh>
+        <sphereGeometry args={[95, 32, 32]} />
+        <meshBasicMaterial
+          map={skyTextures[atmosphere.mode]}
+          side={THREE.BackSide}
+          fog={false}
+        />
+      </mesh>
+
+      {/* Visible Sun (Morning/Afternoon/Evening) or Moon (Night) in Sky */}
+      <mesh position={atmosphere.celestialPosition}>
+        <sphereGeometry args={[atmosphere.isNight ? 2.4 : 2.8, 24, 24]} />
+        <meshBasicMaterial color={atmosphere.celestialColor} fog={false} />
+      </mesh>
+      {atmosphere.isNight && (
+        <>
+          <Stars radius={55} depth={30} count={1200} factor={3.5} saturation={0} fade speed={0.5} />
+          <pointLight
+            position={atmosphere.celestialPosition}
+            intensity={1.4}
+            distance={60}
+            color="#CBD5E1"
+          />
+        </>
+      )}
+
+      {/* Interior Warm Illumination Boost during Morning / Evening / Night */}
+      {atmosphere.lightsOn && (
+        <>
+          <pointLight position={[0, 3.6, -5]} intensity={1.8} distance={16} color="#FEF3C7" />
+          <pointLight position={[0, 3.6, -18]} intensity={1.8} distance={18} color="#FEF3C7" />
+          <pointLight position={[0, 3.6, -34]} intensity={1.8} distance={16} color="#FEF3C7" />
+          <pointLight position={[0, 3.6, -50]} intensity={1.8} distance={16} color="#FEF3C7" />
+        </>
+      )}
 
       {/* Cool Sky Fill Light */}
       <directionalLight
@@ -86,7 +139,25 @@ export function VirtualOfficeScene({
       />
 
       {/* Connected Virtual Headquarters Architecture */}
-      <BuildingExterior deviceTier={deviceTier} />
+      {/* Full-Width Floor, Ceiling & Side Walls between Meeting Room & Product Showroom (z: -40 to -53) */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.005, -46.5]}>
+        <planeGeometry args={[18.0, 13.0]} />
+        <meshStandardMaterial color="#F1F5F9" roughness={0.35} metalness={0.05} />
+      </mesh>
+      <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, 4.3, -46.5]}>
+        <planeGeometry args={[18.0, 13.0]} />
+        <meshStandardMaterial color="#FFFFFF" roughness={0.4} />
+      </mesh>
+      <mesh position={[-9.0, 2.15, -52.5]}>
+        <boxGeometry args={[0.2, 4.3, 25.0]} />
+        <meshStandardMaterial color="#FAF8F5" roughness={0.45} />
+      </mesh>
+      <mesh position={[9.0, 2.15, -46.5]}>
+        <boxGeometry args={[0.2, 4.3, 13.0]} />
+        <meshStandardMaterial color="#FAF8F5" roughness={0.45} />
+      </mesh>
+
+      <BuildingExterior deviceTier={deviceTier} lightsOn={atmosphere.lightsOn} />
       <EntranceAndDoors scrollProgressRef={scrollProgressRef} />
       <ReceptionLounge
         deviceTier={deviceTier}
