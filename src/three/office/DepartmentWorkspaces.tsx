@@ -812,12 +812,12 @@ export function DepartmentWorkspaces({
             <React.Fragment key={z}>
               {/* Left side chair */}
               <ExecutiveConferenceChair
-                position={[-1.25, 0, z]}
+                position={[-1.48, 0, z]}
                 rotationY={Math.PI / 2}
               />
               {/* Right side chair */}
               <ExecutiveConferenceChair
-                position={[1.25, 0, z]}
+                position={[1.48, 0, z]}
                 rotationY={-Math.PI / 2}
               />
             </React.Fragment>
@@ -825,11 +825,11 @@ export function DepartmentWorkspaces({
 
           {/* Head & Foot of Table Chairs */}
           <ExecutiveConferenceChair
-            position={[0, 0, -3.05]}
+            position={[0, 0, -3.28]}
             rotationY={0}
           />
           <ExecutiveConferenceChair
-            position={[0, 0, 3.05]}
+            position={[0, 0, 3.28]}
             rotationY={Math.PI}
           />
 

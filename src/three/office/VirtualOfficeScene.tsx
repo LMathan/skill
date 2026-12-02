@@ -30,8 +30,13 @@ export function VirtualOfficeScene({
   onSceneReady,
 }: VirtualOfficeSceneProps) {
   const readyFiredRef = useRef(false);
+  const frameCountRef = useRef(0);
   useFrame(() => {
-    if (!readyFiredRef.current) {
+    if (readyFiredRef.current) return;
+    frameCountRef.current += 1;
+    // Wait 8 rendered frames so WebGL shader compilation & GPU texture uploads
+    // complete on low-end laptops before dismissing the preloader.
+    if (frameCountRef.current >= 8) {
       readyFiredRef.current = true;
       onSceneReady?.();
     }
