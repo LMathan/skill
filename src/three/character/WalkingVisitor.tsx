@@ -76,7 +76,7 @@ export function WalkingVisitor({ scrollProgressRef, deviceTier }: WalkingVisitor
   }, [rawScene, idleAnimations, walkAnimations, deviceTier]);
 
   useFrame((_, delta) => {
-    const s = THREE.MathUtils.clamp(scrollProgressRef.current, 0, 1);
+    const s = THREE.MathUtils.clamp(scrollProgressRef.current, 0, 0.88);
     const scrollDelta = s - lastProgressRef.current;
     const absDelta = Math.abs(scrollDelta);
     lastProgressRef.current = s;

@@ -150,11 +150,25 @@ function ConferenceColleague({
       b.quaternion.multiply(tq);
     };
     clonedScene.traverse((c) => {
-      if (c.name === "Bip01 L Thigh" || c.name === "Bip01 R Thigh") {
+      const n = c.name;
+      if (n === "Bip01 L Thigh" || n === "Bip01 R Thigh") {
         rotateBone(c, 0, 0, 1.35);
-      }
-      if (c.name === "Bip01 L Calf" || c.name === "Bip01 R Calf") {
+      } else if (n === "Bip01 L Calf" || n === "Bip01 R Calf") {
         rotateBone(c, 0, 0, -1.35);
+      } else if (
+        n === "LeftUpLeg" ||
+        n === "RightUpLeg" ||
+        n === "mixamorigLeftUpLeg" ||
+        n === "mixamorigRightUpLeg"
+      ) {
+        rotateBone(c, -1.35, 0, 0);
+      } else if (
+        n === "LeftLeg" ||
+        n === "RightLeg" ||
+        n === "mixamorigLeftLeg" ||
+        n === "mixamorigRightLeg"
+      ) {
+        rotateBone(c, 1.35, 0, 0);
       }
     });
   });
@@ -214,11 +228,25 @@ function SeatedDeveloper({
       b.quaternion.multiply(tq);
     };
     clonedScene.traverse((c) => {
-      if (c.name === "Bip01 L Thigh" || c.name === "Bip01 R Thigh") {
+      const n = c.name;
+      if (n === "Bip01 L Thigh" || n === "Bip01 R Thigh") {
         rotateBone(c, 0, 0, 1.35);
-      }
-      if (c.name === "Bip01 L Calf" || c.name === "Bip01 R Calf") {
+      } else if (n === "Bip01 L Calf" || n === "Bip01 R Calf") {
         rotateBone(c, 0, 0, -1.35);
+      } else if (
+        n === "LeftUpLeg" ||
+        n === "RightUpLeg" ||
+        n === "mixamorigLeftUpLeg" ||
+        n === "mixamorigRightUpLeg"
+      ) {
+        rotateBone(c, -1.35, 0, 0);
+      } else if (
+        n === "LeftLeg" ||
+        n === "RightLeg" ||
+        n === "mixamorigLeftLeg" ||
+        n === "mixamorigRightLeg"
+      ) {
+        rotateBone(c, 1.35, 0, 0);
       }
     });
   });

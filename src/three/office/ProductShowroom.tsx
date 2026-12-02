@@ -46,6 +46,8 @@ export function ProductShowroom({
   const exitLeftDoorRef = useRef<THREE.Mesh>(null);
   const exitRightDoorRef = useRef<THREE.Mesh>(null);
   const logoTexture = useTexture("/logo/logo.png");
+  const logoIconTexture = useTexture("/logo/logo-icon.png");
+  const iconLogoTexture = useTexture("/logo/skillforge-icon.png");
   const activePulseTex = useTexture("/products/app_dashboard.jpeg");
   const expenseMateLogoTex = useTexture("/products/ExpenseMate/logo.jpg");
   const mavioTex = useTexture("/products/mavio/home.png");
@@ -83,7 +85,12 @@ export function ProductShowroom({
       ctx.fillText(s, 52, 90 + i * 44);
     });
 
-    return new THREE.CanvasTexture(canvas);
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.anisotropy = 16;
+    tex.minFilter = THREE.LinearFilter;
+    tex.magFilter = THREE.LinearFilter;
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
   }, []);
 
   // Right Wall: FROM DEVELOPMENT TO REAL-WORLD IMPACT CanvasTexture
@@ -119,7 +126,12 @@ export function ProductShowroom({
       ctx.fillText(s, 84, 88 + i * 46);
     });
 
-    return new THREE.CanvasTexture(canvas);
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.anisotropy = 16;
+    tex.minFilter = THREE.LinearFilter;
+    tex.magFilter = THREE.LinearFilter;
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
   }, []);
 
   useFrame((state) => {
@@ -129,7 +141,7 @@ export function ProductShowroom({
         ped.rotation.y = Math.sin(t * 0.6 + idx * 1.1) * 0.08;
       }
     });
-      // Auto-open right-side Exit Glass Doors when visitor approaches (s >= 0.80)
+    // Auto-open right-side Exit Glass Doors when visitor approaches (s >= 0.80)
     if (scrollProgressRef) {
       const s = scrollProgressRef.current;
       const openP = THREE.MathUtils.clamp((s - 0.80) / 0.08, 0, 1);
@@ -169,10 +181,11 @@ export function ProductShowroom({
   const connectTexture = useMemo(() => {
     if (typeof document === "undefined") return null;
     const canvas = document.createElement("canvas");
-    canvas.width = 512;
-    canvas.height = 420;
+    canvas.width = 1024;
+    canvas.height = 840;
     const ctx = canvas.getContext("2d");
     if (!ctx) return null;
+    ctx.scale(2, 2);
 
     ctx.fillStyle = "#1E3A8A";
     ctx.fillRect(0, 0, 512, 420);
@@ -181,7 +194,7 @@ export function ProductShowroom({
     ctx.strokeRect(4, 4, 504, 412);
 
     ctx.fillStyle = "#FFFFFF";
-    ctx.font = "bold 26px sans-serif";
+    ctx.font = "bold 26px system-ui, -apple-system, sans-serif";
     ctx.fillText("Connect With Us", 36, 54);
 
     const items = [
@@ -194,14 +207,18 @@ export function ProductShowroom({
       ctx.fillStyle = "#172554";
       ctx.fillRect(32, 82 + i * 78, 448, 62);
       ctx.fillStyle = "#38BDF8";
-      ctx.font = "bold 16px sans-serif";
+      ctx.font = "bold 16px system-ui, -apple-system, sans-serif";
       ctx.fillText(it.label, 52, 108 + i * 78);
       ctx.fillStyle = "#E0F2FE";
-      ctx.font = "14px sans-serif";
+      ctx.font = "14px system-ui, -apple-system, sans-serif";
       ctx.fillText(it.val, 52, 130 + i * 78);
     });
 
-    return new THREE.CanvasTexture(canvas);
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.anisotropy = 8;
+    tex.minFilter = THREE.LinearFilter;
+    tex.magFilter = THREE.LinearFilter;
+    return tex;
   }, []);
 
   return (
@@ -562,15 +579,63 @@ export function ProductShowroom({
         <boxGeometry args={[8.0, 0.08, 6.0]} />
         <meshStandardMaterial color="#B45309" roughness={0.65} />
       </mesh>
-      {/* Ceiling Perimeter Linear LED Strips */}
+      {/* Ceiling Perimeter Linear LED Strips (All 4 sides around wood feature) */}
       <mesh position={[16.0, 4.23, -58.05]}>
-        <boxGeometry args={[8.1, 0.04, 0.08]} />
-        <meshStandardMaterial color="#FEF3C7" emissive="#FDE68A" emissiveIntensity={2.0} toneMapped={false} />
+        <boxGeometry args={[8.16, 0.04, 0.08]} />
+        <meshStandardMaterial color="#FEF3C7" emissive="#FDE68A" emissiveIntensity={2.4} toneMapped={false} />
       </mesh>
       <mesh position={[16.0, 4.23, -51.95]}>
-        <boxGeometry args={[8.1, 0.04, 0.08]} />
-        <meshStandardMaterial color="#FEF3C7" emissive="#FDE68A" emissiveIntensity={2.0} toneMapped={false} />
+        <boxGeometry args={[8.16, 0.04, 0.08]} />
+        <meshStandardMaterial color="#FEF3C7" emissive="#FDE68A" emissiveIntensity={2.4} toneMapped={false} />
       </mesh>
+      <mesh position={[11.95, 4.23, -55.0]}>
+        <boxGeometry args={[0.08, 0.04, 6.16]} />
+        <meshStandardMaterial color="#FEF3C7" emissive="#FDE68A" emissiveIntensity={2.4} toneMapped={false} />
+      </mesh>
+      <mesh position={[20.05, 4.23, -55.0]}>
+        <boxGeometry args={[0.08, 0.04, 6.16]} />
+        <meshStandardMaterial color="#FEF3C7" emissive="#FDE68A" emissiveIntensity={2.4} toneMapped={false} />
+      </mesh>
+      {/* Center Hanging Designer Pendant Lights */}
+      {[
+        { x: 16.0, z: -56.4, drop: 0.72 },
+        { x: 16.0, z: -55.0, drop: 0.92 },
+        { x: 16.0, z: -53.6, drop: 0.72 },
+      ].map((p, idx) => (
+        <group key={idx} position={[p.x, 4.2, p.z]}>
+          {/* Ceiling Canopy */}
+          <mesh position={[0, -0.02, 0]}>
+            <cylinderGeometry args={[0.07, 0.07, 0.04, 16]} />
+            <meshStandardMaterial color="#1E293B" metalness={0.6} roughness={0.3} />
+          </mesh>
+          {/* Suspension Cord */}
+          <mesh position={[0, -p.drop / 2, 0]}>
+            <cylinderGeometry args={[0.008, 0.008, p.drop, 8]} />
+            <meshStandardMaterial color="#0F172A" roughness={0.5} />
+          </mesh>
+          {/* Brushed Gold / Brass Pendant Shade */}
+          <mesh position={[0, -p.drop, 0]}>
+            <cylinderGeometry args={[0.08, 0.2, 0.22, 24]} />
+            <meshStandardMaterial color="#D97706" metalness={0.55} roughness={0.28} />
+          </mesh>
+          {/* Warm Glowing Diffuser Bulb */}
+          <mesh position={[0, -p.drop - 0.09, 0]}>
+            <sphereGeometry args={[0.085, 16, 16]} />
+            <meshStandardMaterial color="#FEF3C7" emissive="#FDE68A" emissiveIntensity={2.8} toneMapped={false} />
+          </mesh>
+        </group>
+      ))}
+      <pointLight position={[16.0, 3.2, -55.0]} intensity={1.4} distance={10} color="#FDE68A" />
+      {/* Left & Right Side Walls of Contact Lounge */}
+      <mesh position={[16.0, 2.15, -60.6]}>
+        <boxGeometry args={[14.0, 4.3, 0.2]} />
+        <meshStandardMaterial color="#FAF8F5" roughness={0.45} />
+      </mesh>
+      <mesh position={[16.0, 2.15, -49.4]}>
+        <boxGeometry args={[14.0, 4.3, 0.2]} />
+        <meshStandardMaterial color="#FAF8F5" roughness={0.45} />
+      </mesh>
+
       {/* Side Wall Accent Light Strips */}
       <mesh position={[15.5, 2.2, -60.5]}>
         <boxGeometry args={[0.04, 3.6, 0.06]} />
@@ -594,14 +659,61 @@ export function ProductShowroom({
             <meshStandardMaterial color="#B45309" roughness={0.65} />
           </mesh>
         ))}
-        {/* Official SkillForge Logo */}
-        <mesh position={[0, 1.05, 0.13]}>
-          <planeGeometry args={[2.4, 0.68]} />
-          <meshBasicMaterial map={logoTexture} transparent />
+        {/* Soft Warm Backlight around 3D SkillForge Icon Logo */}
+        <pointLight position={[0, 1.12, 0.75]} intensity={2.2} distance={5.5} color="#FFB86B" />
+        {/* 3D SkillForge Icon Logo (Top Center, matching Reception) */}
+        <mesh position={[0.02, 1.1, 0.132]}>
+          <planeGeometry args={[1.05, 1.05]} />
+          <meshBasicMaterial
+            map={logoIconTexture}
+            color="#1E1B18"
+            transparent
+            opacity={0.35}
+            alphaTest={0.05}
+            depthWrite={false}
+          />
         </mesh>
+        <mesh position={[0, 1.12, 0.155]}>
+          <planeGeometry args={[1.05, 1.05]} />
+          <meshStandardMaterial
+            map={logoIconTexture}
+            transparent
+            alphaTest={0.05}
+            depthWrite={false}
+            roughness={0.25}
+            metalness={0.1}
+            emissive="#FFFFFF"
+            emissiveMap={logoIconTexture}
+            emissiveIntensity={0.35}
+          />
+        </mesh>
+        {/* 3D Extruded Text: SKILLFORGE TECHNOLOGIES */}
+        {[0.125, 0.133, 0.141, 0.149].map((zLayer, idx) => (
+          <Text
+            key={zLayer}
+            position={[(3 - idx) * 0.003, 0.39 - (3 - idx) * 0.003, zLayer]}
+            fontSize={0.28}
+            color="#332C27"
+            letterSpacing={0.05}
+            anchorX="center"
+            anchorY="middle"
+          >
+            SKILLFORGE TECHNOLOGIES
+          </Text>
+        ))}
         <Text
-          position={[0, 0.35, 0.13]}
-          fontSize={0.34}
+          position={[0, 0.39, 0.158]}
+          fontSize={0.28}
+          color="#1E3A8A"
+          letterSpacing={0.05}
+          anchorX="center"
+          anchorY="middle"
+        >
+          SKILLFORGE TECHNOLOGIES
+        </Text>
+        <Text
+          position={[0, -0.13, 0.13]}
+          fontSize={0.32}
           color="#172B3A"
           anchorX="center"
           anchorY="middle"
@@ -609,7 +721,7 @@ export function ProductShowroom({
           Let&apos;s Build Together
         </Text>
         <Text
-          position={[0, -0.15, 0.13]}
+          position={[0, -0.55, 0.13]}
           fontSize={0.13}
           color="#475569"
           anchorX="center"
@@ -621,130 +733,26 @@ export function ProductShowroom({
         </Text>
       </group>
 
-      {/* Right: CONNECT WITH US Holographic Display (Clear of Kiosk, with Neon Border) */}
-      <group position={[19.2, 2.0, -50.2]} rotation={[0, -Math.PI / 2 - 0.35, 0]}>
-        <mesh
-          onClick={(e) => {
-            e.stopPropagation();
-            onSelectProduct?.("contact-kiosk");
-          }}
-        >
-          <planeGeometry args={[3.4, 2.8]} />
-          <meshBasicMaterial map={connectTexture || undefined} />
-        </mesh>
-        {/* Glowing Cyan Neon Perimeter Frame */}
-        <mesh position={[0, 1.42, 0.01]}>
-          <boxGeometry args={[3.46, 0.04, 0.03]} />
-          <meshStandardMaterial color="#38BDF8" emissive="#38BDF8" emissiveIntensity={2.5} toneMapped={false} />
-        </mesh>
-        <mesh position={[0, -1.42, 0.01]}>
-          <boxGeometry args={[3.46, 0.04, 0.03]} />
-          <meshStandardMaterial color="#38BDF8" emissive="#38BDF8" emissiveIntensity={2.5} toneMapped={false} />
-        </mesh>
-      </group>
+      {/* Right Corner: Accent Plant & Couch balancing the Lounge */}
+      <GlbProp
+        path="/models/Chess_Pack_Free_glb/Props/Plant_001.glb"
+        targetHeight={1.25}
+        position={[19.2, 0, -51.5]}
+      />
+      <GlbProp
+        path="/models/contact-launge-sofa.glb"
+        targetHeight={0.95}
+        position={[16.2, 0, -51.5]}
+        rotation={[0, 0, 0]}
+      />
 
-      {/* Centre-Right: Freestanding CONTACT SKILLFORGE Touchscreen Kiosk (Clear of Connect Display) */}
-      <group
-        position={[16.5, 0, -53.2]}
-        rotation={[0, -Math.PI / 1.9, 0]}
-        onClick={(e) => {
-          e.stopPropagation();
-          onSelectProduct?.("contact-kiosk");
-        }}
-        onPointerOver={() => {
-          document.body.style.cursor = "pointer";
-        }}
-        onPointerOut={() => {
-          document.body.style.cursor = "auto";
-        }}
-      >
-        <mesh position={[0, 0.95, 0]}>
-          <boxGeometry args={[1.3, 1.9, 0.18]} />
-          <meshStandardMaterial color="#0F172A" roughness={0.25} metalness={0.5} />
-        </mesh>
-        <mesh position={[0, 0.03, 0]}>
-          <boxGeometry args={[1.38, 0.06, 0.35]} />
-          <meshStandardMaterial color="#38BDF8" emissive="#0EA5E9" emissiveIntensity={2.4} toneMapped={false} />
-        </mesh>
-        <mesh position={[0, 1.02, 0.1]}>
-          <planeGeometry args={[1.12, 1.45]} />
-          <meshBasicMaterial color="#1E3A8A" />
-        </mesh>
-        <Text
-          position={[0, 1.35, 0.11]}
-          fontSize={0.088}
-          color="#FFFFFF"
-          letterSpacing={0.04}
-          maxWidth={1.0}
-          anchorX="center"
-          anchorY="middle"
-        >
-          CONTACT SKILLFORGE
-        </Text>
-        <Text
-          position={[0, 1.02, 0.11]}
-          fontSize={0.072}
-          color="#E0F2FE"
-          anchorX="center"
-          anchorY="middle"
-          maxWidth={0.95}
-          textAlign="center"
-        >
-          Start a conversation. Request a demo or share your requirements.
-        </Text>
-        <mesh position={[0, 0.62, 0.11]}>
-          <planeGeometry args={[0.75, 0.22]} />
-          <meshBasicMaterial color="#0EA5E9" />
-        </mesh>
-        <Text
-          position={[0, 0.62, 0.12]}
-          fontSize={0.075}
-          color="#FFFFFF"
-          anchorX="center"
-          anchorY="middle"
-        >
-          GET IN TOUCH →
-        </Text>
-      </group>
-
-      {/* Left Corner: Client Lounge (Visible in Camera Frame) */}
-      <group position={[15.2, 0, -57.8]}>
+      {/* Left: Client Lounge (Chess Pack Demo Scene) */}
+      <group position={[15.2, 0, -57.5]}>
         <GlbProp
-          path="/models/receptio-shofa.glb"
-          targetHeight={0.85}
-          position={[0, 0, 0]}
+          path="/models/Chess_Pack_Free_glb/Demo/Chess_Pack_Free_Demo.glb"
+          targetHeight={1.6}
+          position={[0.5, 0, 0.12]}
           rotation={[0, Math.PI / 5, 0]}
-        />
-        <GlbProp
-          path="/models/kenney_furniture-kit/Models/GLTF format/tableCoffee.glb"
-          targetHeight={0.42}
-          position={[0.8, 0, 1.1]}
-        />
-        <GlbProp
-          path="/models/kenney_furniture-kit/Models/GLTF format/loungeChair.glb"
-          targetHeight={0.82}
-          position={[1.9, 0, 1.4]}
-          rotation={[0, -Math.PI / 1.4, 0]}
-        />
-        <GlbProp
-          path="/models/kenney_furniture-kit/Models/GLTF format/lampRoundFloor.glb"
-          targetHeight={1.65}
-          position={[-1.4, 0, -0.2]}
-        />
-        <GlbProp
-          path="/models/kenney_furniture-kit/Models/GLTF format/rugRectangle.glb"
-          targetHeight={0.02}
-          position={[0.6, 0, 0.9]}
-        />
-        <GlbProp
-          path="/models/transit-Plant_01_Art.glb"
-          targetHeight={1.3}
-          position={[-1.6, 0, -0.8]}
-        />
-        <GlbProp
-          path="/models/decration-flower-pot.glb"
-          targetHeight={0.95}
-          position={[7.2, 0, 0.4]}
         />
       </group>
     </group>

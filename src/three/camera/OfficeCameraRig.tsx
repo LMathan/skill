@@ -120,8 +120,9 @@ export function OfficeCameraRig({
         explorePos.current.addScaledVector(right, speed);
       }
 
-      // Constrain inside building boundaries
-      explorePos.current.x = THREE.MathUtils.clamp(explorePos.current.x, -6.5, 6.5);
+      // Constrain inside building boundaries (allow entering the right-side Contact Lounge at z < -48)
+      const maxExploreX = explorePos.current.z < -48 ? 20.0 : 6.5;
+      explorePos.current.x = THREE.MathUtils.clamp(explorePos.current.x, -6.5, maxExploreX);
       explorePos.current.y = 1.7; // Eye level
       explorePos.current.z = THREE.MathUtils.clamp(explorePos.current.z, -62, 18);
 
@@ -256,6 +257,29 @@ export function OfficeCameraRig({
       
       const boardroomLook = new THREE.Vector3(-0.4, 1.25, -34.0);
       idealLook.lerp(boardroomLook, easeFactor * 0.75);
+    }
+
+    // -------------------------------------------------------------
+    // CONTACT LOUNGE FRAMING (only after character enters inside lounge: s >= 0.875)
+    // -------------------------------------------------------------
+    if (s >= 0.875) {
+      const t = THREE.MathUtils.clamp((s - 0.875) / 0.025, 0, 1);
+      const ease = t * t * (3 - 2 * t);
+      const loungePos = new THREE.Vector3(10.8, isMobileView ? 2.45 : 2.25, -55.0);
+      const loungeLook = new THREE.Vector3(18.0, 1.35, -55.0);
+      idealPos.lerp(loungePos, ease);
+      idealLook.lerp(loungeLook, ease);
+
+      // Final scroll after character is inside the blue circle: zoom camera close to the 3D logo
+      const rawS = scrollProgressRef.current;
+      if (rawS > 0.92) {
+        const zoomT = THREE.MathUtils.clamp((rawS - 0.92) / 0.08, 0, 1);
+        const zoomEase = zoomT * zoomT * (3 - 2 * zoomT);
+        const logoClosePos = new THREE.Vector3(17.8, 2.05, -55.0);
+        const logoCloseLook = new THREE.Vector3(22.8, 2.2, -55.0);
+        idealPos.lerp(logoClosePos, zoomEase);
+        idealLook.lerp(logoCloseLook, zoomEase);
+      }
     }
 
     targetPos.current.copy(idealPos);

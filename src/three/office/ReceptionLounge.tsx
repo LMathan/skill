@@ -615,31 +615,17 @@ export function ReceptionLounge({
           <meshStandardMaterial color="#E2E8F0" roughness={0.95} />
         </mesh>
 
-        {/* Reception Sofa GLB */}
+        {/* Single Reception Couch GLB facing the visitor */}
         <GlbProp
-          path="/models/receptio-shofa.glb"
-          targetHeight={0.85}
-          position={[-1.1, 0, 0.2]}
-          rotation={[0, Math.PI / 2.4, 0]}
+          path="/models/couch.glb"
+          targetHeight={0.9}
+          position={[-0.10, 0, -0.]}
+          rotation={[0, Math.PI / 40, 0]}
         />
 
-        {/* Two Reception Lounge Sofas/Chairs GLB */}
-        {[
-          { x: 0.7, z: -1.1, rot: -0.5 },
-          { x: 0.9, z: 1.0, rot: -2.3 },
-        ].map((c, i) => (
-          <GlbProp
-            key={i}
-            path="/models/receptio-shofa.glb"
-            targetHeight={0.82}
-            position={[c.x, 0, c.z]}
-            rotation={[0, c.rot, 0]}
-          />
-        ))}
-
-        {/* Round Marble Coffee Table */}
-        <group position={[0.1, 0, 0]}>
-          <mesh position={[0, 0.38, 0]}>
+        {/* Round Marble Coffee Table in front of Couch */}
+        <group position={[0.8, 0, 0.45]}>
+          <mesh position={[0, 0.40, 0]}>
             <cylinderGeometry args={[0.55, 0.55, 0.05, 24]} />
             <meshStandardMaterial color="#FFFFFF" roughness={0.2} metalness={0.08} />
           </mesh>

@@ -98,13 +98,22 @@ export function HomeExperience() {
       }
     };
 
+    const onKeyUp = (e: KeyboardEvent) => {
+      if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+        targetScrollY = currentScrollY;
+        isWheeling = false;
+      }
+    };
+
     window.addEventListener("wheel", onWheel, { passive: false, capture: true });
     window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("keyup", onKeyUp);
     animId = requestAnimationFrame(smoothStep);
 
     return () => {
       window.removeEventListener("wheel", onWheel, { capture: true });
       window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("keyup", onKeyUp);
       cancelAnimationFrame(animId);
     };
   }, []);

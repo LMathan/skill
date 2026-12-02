@@ -423,18 +423,72 @@ export function VirtualOfficeHUD({
         visible={currentProgress >= 0.53 && currentProgress < 0.61 && !exploreMode}
       />
 
-      {/* Final Contact Lounge Quick Action */}
-      {currentProgress >= 0.85 && !exploreMode && (
-        <div className="fixed bottom-28 left-1/2 -translate-x-1/2 z-30">
-          <button
-            type="button"
-            onClick={() => setContactModalOpen(true)}
-            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#2563EB] to-[#0EA5E9] px-6 py-2.5 text-xs font-bold text-white shadow-[0_10px_28px_rgba(37,99,235,0.35)] hover:scale-105 transition-all cursor-pointer"
+      {/* Final Contact Lounge: Left Glassmorphic Contact Details Card + Quick Action */}
+      {currentProgress >= 0.875 && !exploreMode && (
+        <>
+          <aside
+            aria-label="Contact SkillForge"
+            className="hidden md:block fixed left-6 top-1/2 -translate-y-1/2 z-30 w-[300px] rounded-2xl border border-white/85 bg-white/90 p-5 shadow-[0_18px_42px_rgba(15,23,42,0.12)] backdrop-blur-xl"
           >
-            <span>Open Contact &amp; Discovery Call</span>
-            <ArrowRight className="h-3.5 w-3.5" />
-          </button>
-        </div>
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#2563EB]">
+              Connect With Us
+            </p>
+            <h3 className="mt-1 text-lg font-extrabold text-[#172B3A]">
+              Let&apos;s Build Together
+            </h3>
+            <div className="mt-4 space-y-2.5 text-xs">
+              <a
+                href="mailto:info@skillforgetechnology.app"
+                className="block rounded-xl border border-slate-200/80 bg-slate-50/80 px-3.5 py-2.5 transition-colors hover:border-[#2563EB]/40 hover:bg-blue-50/50"
+              >
+                <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  Email Us
+                </span>
+                <span className="mt-0.5 block font-semibold text-[#172B3A]">
+                  info@skillforgetechnology.app
+                </span>
+              </a>
+              <a
+                href="tel:+919345518760"
+                className="block rounded-xl border border-slate-200/80 bg-slate-50/80 px-3.5 py-2.5 transition-colors hover:border-[#2563EB]/40 hover:bg-blue-50/50"
+              >
+                <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  Call Us
+                </span>
+                <span className="mt-0.5 block font-semibold text-[#172B3A]">
+                  +91 93455 18760
+                </span>
+              </a>
+              <div className="rounded-xl border border-slate-200/80 bg-slate-50/80 px-3.5 py-2.5">
+                <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  Visit Our Office
+                </span>
+                <span className="mt-0.5 block font-semibold text-[#172B3A]">
+                  Perundurai R&amp;D Hub, Tamil Nadu
+                </span>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => setContactModalOpen(true)}
+              className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#0EA5E9] px-4 py-2.5 text-xs font-bold text-white shadow-[0_8px_20px_rgba(37,99,235,0.3)] hover:brightness-105 transition-all cursor-pointer"
+            >
+              <span>Book a Meeting</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </button>
+          </aside>
+
+          <div className="fixed bottom-28 left-1/2 -translate-x-1/2 z-30 md:hidden">
+            <button
+              type="button"
+              onClick={() => setContactModalOpen(true)}
+              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#2563EB] to-[#0EA5E9] px-6 py-2.5 text-xs font-bold text-white shadow-[0_10px_28px_rgba(37,99,235,0.35)] hover:scale-105 transition-all cursor-pointer"
+            >
+              <span>Open Contact &amp; Discovery Call</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </button>
+          </div>
+        </>
       )}
 
       {/* Digital Marketing & Media Studio Side Card (when standing outside Left Studio) */}
