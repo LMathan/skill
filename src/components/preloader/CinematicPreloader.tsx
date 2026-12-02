@@ -102,7 +102,7 @@ export function CinematicPreloader({ onEnter, isReady = true }: CinematicPreload
       const { dreiProgress: dp, active: act, loaded: ld, isReady: rdy } = progressDataRef.current;
 
       const realProgress = dp > 0 ? dp : 0;
-      const assetsFinished = (dp >= 100 || (!act && ld > 0)) && rdy;
+      const assetsFinished = dp >= 100 && !act && ld > 0 && rdy;
 
       // Cap at 92% only if assets are actively loading and not yet finished
       const cap = assetsFinished ? 100 : 92;
@@ -123,22 +123,22 @@ export function CinematicPreloader({ onEnter, isReady = true }: CinematicPreload
     return () => cancelAnimationFrame(rafId);
   }, [reducedMotion]);
 
-  // Safety fallback: ensure loader never stalls indefinitely on slow networks
+  // Safety fallback: ensure loader never stalls indefinitely on very slow networks
   useEffect(() => {
     const safetyTimer = setTimeout(() => {
       setCanEnter(true);
       setDisplayProgress(100);
-    }, 12000);
+    }, 20000);
 
     return () => clearTimeout(safetyTimer);
   }, []);
 
-  // Auto-enter once all 3D elements are loaded
+  // Auto-enter once all 3D elements are loaded and shaders have settled
   useEffect(() => {
     if (!canEnter) return;
     const t = setTimeout(() => {
       handleEnterClick();
-    }, 350);
+    }, 750);
     return () => clearTimeout(t);
   }, [canEnter, handleEnterClick]);
 

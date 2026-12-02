@@ -16,6 +16,7 @@ interface PersistentStageProps {
   onExitExplore?: () => void;
   onSelectHotspot?: (hotspotId: string) => void;
   onSelectProduct?: (productId: string) => void;
+  onSceneReady?: () => void;
 }
 
 export default function PersistentStage({
@@ -24,6 +25,7 @@ export default function PersistentStage({
   onExitExplore,
   onSelectHotspot,
   onSelectProduct,
+  onSceneReady,
 }: PersistentStageProps) {
   const webglSupported = useWebGLSupport();
   const deviceTier = useDeviceTier();
@@ -87,6 +89,7 @@ export default function PersistentStage({
             scrollProgressRef={scrollProgressRef}
             onSelectHotspot={onSelectHotspot}
             onSelectProduct={onSelectProduct}
+            onSceneReady={onSceneReady}
           />
         </Suspense>
       </Canvas>

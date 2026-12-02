@@ -20,17 +20,20 @@ export function OfficeCameraRig({
   pointerRef,
   reducedMotion,
   exploreMode,
+  onExitExplore,
 }: OfficeCameraRigProps) {
-  const { camera } = useThree();
+  const { camera, gl } = useThree();
 
   const targetPos = useRef(new THREE.Vector3(0, 1.85, 19.6));
   const currentPos = useRef(new THREE.Vector3(0, 1.85, 19.6));
   const targetLook = useRef(new THREE.Vector3(0, 1.45, 15.0));
   const currentLook = useRef(new THREE.Vector3(0, 1.45, 15.0));
 
-  // Free Explore Mode Keyboard Controls
+  // Free Explore Mode Keyboard & Game Mouse-Look Controls
   const keysRef = useRef<{ [key: string]: boolean }>({});
   const explorePos = useRef(new THREE.Vector3(0, 1.7, 4));
+  const yawRef = useRef(0);
+  const pitchRef = useRef(0);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -40,28 +43,69 @@ export function OfficeCameraRig({
       keysRef.current[e.key.toLowerCase()] = false;
     };
 
+    const handleMouseMove = (e: MouseEvent) => {
+      if (!exploreMode) return;
+      if (document.pointerLockElement === gl.domElement || e.buttons === 1) {
+        yawRef.current -= e.movementX * 0.0024;
+        pitchRef.current = THREE.MathUtils.clamp(
+          pitchRef.current - e.movementY * 0.0024,
+          -0.75,
+          0.75
+        );
+      }
+    };
+
+    const handleCanvasClick = () => {
+      if (exploreMode && document.pointerLockElement !== gl.domElement) {
+        gl.domElement.requestPointerLock?.();
+      }
+    };
+
+    if (!exploreMode && document.pointerLockElement === gl.domElement) {
+      document.exitPointerLock?.();
+    }
+
+    let wasLocked = false;
+    const handlePointerLockChange = () => {
+      const isLocked = document.pointerLockElement === gl.domElement;
+      if (wasLocked && !isLocked && exploreMode) {
+        onExitExplore?.();
+      }
+      wasLocked = isLocked;
+    };
+
     window.addEventListener("keydown", handleKeyDown);
     window.addEventListener("keyup", handleKeyUp);
+    window.addEventListener("mousemove", handleMouseMove);
+    document.addEventListener("pointerlockchange", handlePointerLockChange);
+    gl.domElement.addEventListener("click", handleCanvasClick);
 
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
       window.removeEventListener("keyup", handleKeyUp);
+      window.removeEventListener("mousemove", handleMouseMove);
+      document.removeEventListener("pointerlockchange", handlePointerLockChange);
+      gl.domElement.removeEventListener("click", handleCanvasClick);
     };
-  }, []);
+  }, [exploreMode, gl, onExitExplore]);
 
   useFrame((_, delta) => {
     // -------------------------------------------------------------
-    // 1. FREE EXPLORE MODE (Manual Keyboard & Mouse Navigation)
+    // 1. FREE EXPLORE MODE (Game-Style 360° Mouse Look + WASD + Shift Sprint)
     // -------------------------------------------------------------
     if (exploreMode) {
-      const speed = delta * 4.5;
-      const forward = new THREE.Vector3();
-      camera.getWorldDirection(forward);
-      forward.y = 0;
-      forward.normalize();
-
-      const right = new THREE.Vector3();
-      right.crossVectors(forward, new THREE.Vector3(0, 1, 0)).normalize();
+      const dt = Math.min(delta, 0.1);
+      const speed = dt * (keysRef.current["shift"] ? 8.5 : 5.0);
+      const forward = new THREE.Vector3(
+        -Math.sin(yawRef.current),
+        0,
+        -Math.cos(yawRef.current)
+      );
+      const right = new THREE.Vector3(
+        Math.cos(yawRef.current),
+        0,
+        -Math.sin(yawRef.current)
+      );
 
       if (keysRef.current["w"] || keysRef.current["arrowup"]) {
         explorePos.current.addScaledVector(forward, speed);
@@ -79,15 +123,13 @@ export function OfficeCameraRig({
       // Constrain inside building boundaries
       explorePos.current.x = THREE.MathUtils.clamp(explorePos.current.x, -6.5, 6.5);
       explorePos.current.y = 1.7; // Eye level
-      explorePos.current.z = THREE.MathUtils.clamp(explorePos.current.z, -82, 18);
+      explorePos.current.z = THREE.MathUtils.clamp(explorePos.current.z, -62, 18);
 
-      camera.position.lerp(explorePos.current, 0.15);
-
-      const targetLookAt = explorePos.current.clone().add(forward);
-      targetLookAt.x += pointerRef.current.x * 1.5;
-      targetLookAt.y += pointerRef.current.y * 0.8;
-      currentLook.current.lerp(targetLookAt, 0.12);
-      camera.lookAt(currentLook.current);
+      camera.position.lerp(explorePos.current, 1 - Math.exp(-12 * dt));
+      camera.rotation.order = "YXZ";
+      camera.rotation.y = yawRef.current;
+      camera.rotation.x = pitchRef.current;
+      camera.rotation.z = 0;
       return;
     }
 

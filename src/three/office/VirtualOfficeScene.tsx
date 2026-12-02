@@ -1,6 +1,7 @@
 "use client";
 
-import React from "react";
+import React, { useRef } from "react";
+import { useFrame } from "@react-three/fiber";
 import { Environment, ContactShadows } from "@react-three/drei";
 import { BuildingExterior } from "./BuildingExterior";
 import { EntranceAndDoors } from "./EntranceAndDoors";
@@ -18,6 +19,7 @@ interface VirtualOfficeSceneProps {
   scrollProgressRef: React.MutableRefObject<number>;
   onSelectHotspot?: (hotspotId: string) => void;
   onSelectProduct?: (productId: string) => void;
+  onSceneReady?: () => void;
 }
 
 export function VirtualOfficeScene({
@@ -25,7 +27,15 @@ export function VirtualOfficeScene({
   scrollProgressRef,
   onSelectHotspot,
   onSelectProduct,
+  onSceneReady,
 }: VirtualOfficeSceneProps) {
+  const readyFiredRef = useRef(false);
+  useFrame(() => {
+    if (!readyFiredRef.current) {
+      readyFiredRef.current = true;
+      onSceneReady?.();
+    }
+  });
   return (
     <group>
       {/* ------------------------------------------------------------- */}

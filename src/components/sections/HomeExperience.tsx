@@ -26,6 +26,7 @@ export function HomeExperience() {
   const containerRef = useRef<HTMLDivElement>(null);
   const scrollProgressRef = useRef<number>(0);
   const [preloaderActive, setPreloaderActive] = useState(true);
+  const [sceneReady, setSceneReady] = useState(false);
   const [exploreMode, setExploreMode] = useState(false);
   const [currentScene, setCurrentScene] = useState<OfficeSceneConfig>(VIRTUAL_OFFICE_SCENES[0]);
   const [activeHotspot, setActiveHotspot] = useState<OfficeHotspot | null>(null);
@@ -158,7 +159,7 @@ export function HomeExperience() {
       {/* 1. Cinematic Preloader with Real Readiness Check */}
       {preloaderActive && (
         <CinematicPreloader
-          isReady={true}
+          isReady={sceneReady}
           onEnter={() => setPreloaderActive(false)}
         />
       )}
@@ -168,6 +169,7 @@ export function HomeExperience() {
         scrollProgressRef={scrollProgressRef}
         exploreMode={exploreMode}
         onExitExplore={() => setExploreMode(false)}
+        onSceneReady={() => setSceneReady(true)}
         onSelectHotspot={handleSelectHotspot}
         onSelectProduct={(productId) => {
           if (productId === "contact-kiosk") {

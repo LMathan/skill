@@ -59,7 +59,16 @@ export function VirtualOfficeHUD({
   const [storyDismissed, setStoryDismissed] = useState(false);
   const [selectedService, setSelectedService] = useState<PlazaServiceConfig | null>(null);
   const [contactModalOpen, setContactModalOpen] = useState(false);
+  const [pointerLocked, setPointerLocked] = useState(false);
   const lastReportedRef = useRef(0);
+
+  useEffect(() => {
+    const onLockChange = () => {
+      setPointerLocked(Boolean(document.pointerLockElement));
+    };
+    document.addEventListener("pointerlockchange", onLockChange);
+    return () => document.removeEventListener("pointerlockchange", onLockChange);
+  }, []);
   const lastStateKeyRef = useRef("");
 
   useEffect(() => {
@@ -306,6 +315,13 @@ export function VirtualOfficeHUD({
               </Link>
             </div>
           </div>
+        </div>
+      )}
+
+      {/* Free Walk Mode Pointer Lock Hint */}
+      {exploreMode && (
+        <div className="fixed top-20 left-1/2 -translate-x-1/2 z-40 pointer-events-none rounded-full border border-[#38BDF8]/30 bg-[#0F172A]/85 px-4 py-1.5 text-[11px] font-semibold text-white shadow-lg backdrop-blur-md whitespace-nowrap">
+          {pointerLocked ? "Press ESC to exit Free Walk" : "Click the screen to lock"}
         </div>
       )}
 
