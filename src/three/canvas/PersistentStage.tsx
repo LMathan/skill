@@ -63,7 +63,7 @@ export default function PersistentStage({
         camera={{ position: [0, 2.2, 16], fov: 46, near: 0.1, far: 140 }}
         shadows={false}
         gl={{
-          antialias: true,
+          antialias: deviceTier !== "mobile",
           powerPreference: "high-performance",
           alpha: false,
           stencil: false,

@@ -99,13 +99,11 @@ export function VirtualOfficeScene({
         </>
       )}
 
-      {/* Interior Warm Illumination Boost during Morning / Evening / Night */}
+      {/* Interior Warm Illumination Boost during Morning / Evening / Night (2 lightweight lights) */}
       {atmosphere.lightsOn && (
         <>
-          <pointLight position={[0, 3.6, -5]} intensity={1.8} distance={16} color="#FEF3C7" />
-          <pointLight position={[0, 3.6, -18]} intensity={1.8} distance={18} color="#FEF3C7" />
-          <pointLight position={[0, 3.6, -34]} intensity={1.8} distance={16} color="#FEF3C7" />
-          <pointLight position={[0, 3.6, -50]} intensity={1.8} distance={16} color="#FEF3C7" />
+          <pointLight position={[0, 3.6, -12]} intensity={2.0} distance={24} color="#FEF3C7" />
+          <pointLight position={[0, 3.6, -42]} intensity={2.0} distance={24} color="#FEF3C7" />
         </>
       )}
 
