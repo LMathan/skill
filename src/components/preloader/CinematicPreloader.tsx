@@ -59,21 +59,27 @@ const BOTTOM_SERVICES = [
 
 export function CinematicPreloader({ onEnter, isReady = true }: CinematicPreloaderProps) {
   const { progress: dreiProgress, active, loaded } = useProgress();
+  const [maxProgress, setMaxProgress] = useState(0);
   const [canEnter, setCanEnter] = useState(false);
   const [dismissed, setDismissed] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const autoEnterTriggeredRef = useRef(false);
 
-  const displayPercent = canEnter
-    ? 100
-    : Math.min(95, Math.max(0, Math.round(dreiProgress)));
-  const assetsFinished = dreiProgress >= 100 && !active && loaded > 0 && isReady;
+  const assetsFinished = isReady && (!active || dreiProgress >= 100 || loaded > 0);
+
+  useEffect(() => {
+    const clamped = Math.min(95, Math.max(0, Math.round(dreiProgress)));
+    setMaxProgress((prev) => (clamped > prev ? clamped : prev));
+  }, [dreiProgress]);
 
   useEffect(() => {
     if (assetsFinished) {
+      setMaxProgress(100);
       setCanEnter(true);
     }
   }, [assetsFinished]);
+
+  const displayPercent = canEnter ? 100 : maxProgress;
 
   useEffect(() => {
     const safetyTimer = setTimeout(() => {
