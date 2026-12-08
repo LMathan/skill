@@ -61,6 +61,17 @@ export function CinematicPreloader({ onEnter, isReady = true }: CinematicPreload
   const { progress: dreiProgress, active, loaded } = useProgress();
   const [maxProgress, setMaxProgress] = useState(0);
   const [canEnter, setCanEnter] = useState(false);
+
+  useEffect(() => {
+    try {
+      if (sessionStorage.getItem("sf_3d_loaded") === "1") {
+        setMaxProgress(100);
+        setCanEnter(true);
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
   const [dismissed, setDismissed] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const autoEnterTriggeredRef = useRef(false);
@@ -76,6 +87,11 @@ export function CinematicPreloader({ onEnter, isReady = true }: CinematicPreload
     if (assetsFinished) {
       setMaxProgress(100);
       setCanEnter(true);
+      try {
+        sessionStorage.setItem("sf_3d_loaded", "1");
+      } catch {
+        // ignore storage errors
+      }
     }
   }, [assetsFinished]);
 
