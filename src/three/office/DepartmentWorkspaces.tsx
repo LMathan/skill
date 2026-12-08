@@ -29,7 +29,7 @@ const WORKSTATIONS: Array<{
 }> = [
     {
       id: "software-dev",
-      role: "Web Development",
+      role: "Software Development",
       tech: "Modern, responsive and scalable websites built around business needs.",
       color: "#0EA5E9",
       shirtColor: "#1E3A8A",
@@ -40,7 +40,7 @@ const WORKSTATIONS: Array<{
     },
     {
       id: "ai-ml",
-      role: "Mobile Applications",
+      role: "AI & Machine Learning",
       tech: "Powerful Android and iOS experiences with intuitive interfaces.",
       color: "#6366F1",
       shirtColor: "#334155",
@@ -51,7 +51,7 @@ const WORKSTATIONS: Array<{
     },
     {
       id: "embedded-iot",
-      role: "SaaS Platforms",
+      role: "Digital Marketing & Branding",
       tech: "Scalable software products and cloud-based business platforms.",
       color: "#2563EB",
       shirtColor: "#0F766E",
@@ -62,7 +62,7 @@ const WORKSTATIONS: Array<{
     },
     {
       id: "automation-solutions",
-      role: "UI/UX Design",
+      role: "Embedded Systems & IoT",
       tech: "Thoughtful user experiences and visually consistent digital products.",
       color: "#7C3AED",
       shirtColor: "#4338CA",
@@ -73,7 +73,7 @@ const WORKSTATIONS: Array<{
     },
     {
       id: "digital-marketing",
-      role: "Backend & APIs",
+      role: "Cloud & IT Infrastructure",
       tech: "Reliable APIs, secure backend systems and scalable integrations.",
       color: "#0284C7",
       shirtColor: "#1E293B",

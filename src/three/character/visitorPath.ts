@@ -23,7 +23,7 @@ export const WORKSTATION_SERVICES: WorkstationService[] = [
   {
     id: "software-dev",
     number: "01",
-    title: "Web Development",
+    title: "Software Development",
     tagline: "Modern, responsive and scalable websites built around business needs.",
     details: "High-performance enterprise web applications, responsive interfaces, and resilient frontend architectures built with modern engineering rigor.",
     tags: ["Next.js & React", "TypeScript", "Responsive Web", "Cloud Hosting"],
@@ -37,7 +37,7 @@ export const WORKSTATION_SERVICES: WorkstationService[] = [
   {
     id: "ai-ml",
     number: "02",
-    title: "Mobile Applications",
+    title: "AI & Machine Learning",
     tagline: "Powerful Android and iOS experiences with intuitive interfaces.",
     details: "Native and cross-platform mobile applications engineered for smooth performance, offline reliability, and seamless device integration.",
     tags: ["iOS & Android", "React Native", "Mobile UX", "App Store Delivery"],
@@ -51,7 +51,7 @@ export const WORKSTATION_SERVICES: WorkstationService[] = [
   {
     id: "embedded-iot",
     number: "03",
-    title: "SaaS Platforms",
+    title: "Digital Marketing & Branding",
     tagline: "Scalable software products and cloud-based business platforms.",
     details: "Multi-tenant SaaS architectures, subscription billing, role-based access control, and real-time analytics dashboards.",
     tags: ["Multi-Tenant SaaS", "Cloud Architecture", "Analytics", "Role-Based Auth"],
@@ -65,7 +65,7 @@ export const WORKSTATION_SERVICES: WorkstationService[] = [
   {
     id: "automation-solutions",
     number: "04",
-    title: "UI/UX Design",
+    title: "Embedded Systems & IoT",
     tagline: "Thoughtful user experiences and visually consistent digital products.",
     details: "Design systems, interactive prototypes, component libraries, and user-centered interfaces across desktop and mobile.",
     tags: ["Design Systems", "Wireframing", "Prototyping", "Component Libraries"],
@@ -79,7 +79,7 @@ export const WORKSTATION_SERVICES: WorkstationService[] = [
   {
     id: "digital-marketing",
     number: "05",
-    title: "Backend & APIs",
+    title: "Cloud & IT Infrastructure",
     tagline: "Reliable APIs, secure backend systems and scalable integrations.",
     details: "REST and GraphQL APIs, database schema design, authentication pipelines, and third-party enterprise integrations.",
     tags: ["REST & GraphQL", "PostgreSQL", "System Integrations", "API Security"],

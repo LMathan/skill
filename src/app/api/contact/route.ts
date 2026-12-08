@@ -104,7 +104,7 @@ export async function POST(request: Request) {
         ok: false,
         configured: false,
         message:
-          "Email delivery is not configured on this server (missing RESEND_API_KEY or CONTACT_WEBHOOK_URL). Please email your scope directly to info@skillforgetechnology.app.",
+          "We're unable to send your inquiry automatically right now. Please email us directly at info@skillforgetechnology.app.",
       },
       { status: 503 }
     );
