@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { agencyCaseStudies } from "@/data/agencyData";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://skillforgetechnology.app";
@@ -16,29 +17,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/industries",
     "/technologies",
     "/portfolio",
+    "/work",
+    "/work/active-pulse-hardware-companion",
+    "/work/mavio-campus-transit-platform",
+    "/work/expensemate-finance-platform",
+    "/work/industrial-iot-telemetry-case-study",
     "/case-studies",
     "/careers",
     "/blog",
     "/contact",
+    "/privacy",
+    "/terms",
   ];
 
   const serviceRoutes = [
     "/services/software-development",
-    "/services/enterprise-development",
-    "/services/saas-development",
-    "/services/web-development",
-    "/services/mobile-development",
-    "/services/flutter-development",
-    "/services/react-development",
-    "/services/wordpress-development",
-    "/services/php-development",
-    "/services/dotnet-development",
-    "/services/ui-ux-design",
-    "/services/ai-solutions",
-    "/services/cloud-devops",
-    "/services/seo-marketing",
-    "/services/iot-embedded",
-    "/services/real-estate-creative",
+    "/services/ai-data-solutions",
+    "/services/digital-marketing",
+    "/services/embedded-iot",
+    "/services/cloud-infrastructure",
   ];
 
   const blogRoutes = [
@@ -75,6 +72,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency: "weekly" as const,
       priority: 0.7,
+    })),
+    ...agencyCaseStudies.map((cs) => ({
+      url: `${baseUrl}/case-studies/${cs.id}`,
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
     })),
   ];
 }
