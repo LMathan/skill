@@ -17,7 +17,7 @@ import {
   Menu,
   X,
 } from "lucide-react";
-import { useProgress } from "@react-three/drei";
+import { useLoadingState } from "@/three/loading/loadingState";
 
 interface CinematicPreloaderProps {
   onEnter: () => void;
@@ -57,52 +57,14 @@ const BOTTOM_SERVICES = [
   },
 ];
 
-export function CinematicPreloader({ onEnter, isReady = true }: CinematicPreloaderProps) {
-  const { progress: dreiProgress, active, loaded } = useProgress();
-  const [maxProgress, setMaxProgress] = useState(0);
-  const [canEnter, setCanEnter] = useState(false);
-
-  useEffect(() => {
-    try {
-      if (sessionStorage.getItem("sf_3d_loaded") === "1") {
-        setMaxProgress(100);
-        setCanEnter(true);
-      }
-    } catch {
-      // ignore storage errors
-    }
-  }, []);
+export function CinematicPreloader({ onEnter, isReady = false }: CinematicPreloaderProps) {
+  const loadingState = useLoadingState();
   const [dismissed, setDismissed] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const autoEnterTriggeredRef = useRef(false);
 
-  const assetsFinished = isReady && (!active || dreiProgress >= 100 || loaded > 0);
-
-  useEffect(() => {
-    const clamped = Math.min(95, Math.max(0, Math.round(dreiProgress)));
-    setMaxProgress((prev) => (clamped > prev ? clamped : prev));
-  }, [dreiProgress]);
-
-  useEffect(() => {
-    if (assetsFinished) {
-      setMaxProgress(100);
-      setCanEnter(true);
-      try {
-        sessionStorage.setItem("sf_3d_loaded", "1");
-      } catch {
-        // ignore storage errors
-      }
-    }
-  }, [assetsFinished]);
-
-  const displayPercent = canEnter ? 100 : maxProgress;
-
-  useEffect(() => {
-    const safetyTimer = setTimeout(() => {
-      setCanEnter(true);
-    }, 15000);
-    return () => clearTimeout(safetyTimer);
-  }, []);
+  const canEnter = isReady && loadingState.phase === "READY";
+  const displayPercent = canEnter ? 100 : Math.min(99, loadingState.progress);
 
   const handleEnterClick = useCallback(() => {
     if (!canEnter || autoEnterTriggeredRef.current) return;

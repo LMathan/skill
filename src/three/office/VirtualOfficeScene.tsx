@@ -1,9 +1,10 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef } from "react";
-import { useFrame } from "@react-three/fiber";
+import { useFrame, useThree } from "@react-three/fiber";
 import { Stars, useTexture } from "@react-three/drei";
 import * as THREE from "three";
+import { loadingStateManager } from "@/three/loading/loadingState";
 import { getAtmosphereConfigForMode, type TimeOfDay } from "@/three/utils/timeOfDay";
 import { Environment, ContactShadows } from "@react-three/drei";
 import { BuildingExterior } from "./BuildingExterior";
@@ -34,19 +35,56 @@ export function VirtualOfficeScene({
   onSceneReady,
   timeMode = "auto",
 }: VirtualOfficeSceneProps) {
+  const { gl, scene, camera } = useThree();
   const readyFiredRef = useRef(false);
   const frameCountRef = useRef(0);
+  const compiledRef = useRef(false);
+
   useEffect(() => {
     readyFiredRef.current = false;
     frameCountRef.current = 0;
-  }, [timeMode]);
+    compiledRef.current = false;
+
+    loadingStateManager.setPhase("INITIALIZING", 65, "Initializing 3D scene...", {
+      sceneObjectCount: scene.children.length,
+    });
+
+    const compileScene = async () => {
+      try {
+        loadingStateManager.setPhase("COMPILING", 80, "Compiling WebGL shaders...");
+        const rendererWithCompileAsync = gl as THREE.WebGLRenderer & {
+          compileAsync?: (s: THREE.Object3D, c: THREE.Camera) => Promise<unknown>;
+        };
+        if (typeof rendererWithCompileAsync.compileAsync === "function") {
+          await rendererWithCompileAsync.compileAsync(scene, camera);
+        } else {
+          gl.compile(scene, camera);
+        }
+      } catch {
+        // Fallback if compileAsync is unsupported on this GPU/driver
+      } finally {
+        compiledRef.current = true;
+        loadingStateManager.setPhase("RENDERING", 92, "Rendering first frame...");
+      }
+    };
+
+    void compileScene();
+  }, [timeMode, gl, scene, camera]);
+
   useFrame(() => {
-    if (readyFiredRef.current) return;
+    if (readyFiredRef.current || !compiledRef.current) return;
     frameCountRef.current += 1;
-    // Wait 8 rendered frames so WebGL shader compilation & GPU texture uploads
-    // complete on low-end laptops before dismissing the preloader.
-    if (frameCountRef.current >= 8) {
+
+    // Verify canvas has valid non-zero dimensions and scene has objects
+    const hasCanvas = gl.domElement.width > 0 && gl.domElement.height > 0;
+    const hasObjects = scene.children.length > 0;
+
+    if (frameCountRef.current >= 3 && hasCanvas && hasObjects) {
       readyFiredRef.current = true;
+      loadingStateManager.setPhase("READY", 100, "3D campus environment ready", {
+        sceneObjectCount: scene.children.length,
+        firstFrameRendered: true,
+      });
       onSceneReady?.();
     }
   });

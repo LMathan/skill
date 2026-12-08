@@ -28,11 +28,36 @@ export function HomeExperience() {
   const scrollProgressRef = useRef<number>(0);
   const [preloaderActive, setPreloaderActive] = useState(true);
   const [sceneReady, setSceneReady] = useState(false);
+  const [stageMounted, setStageMounted] = useState(false);
   const [exploreMode, setExploreMode] = useState(false);
   const [timeMode, setTimeMode] = useState<TimeOfDay | "auto">("auto");
   const [currentScene, setCurrentScene] = useState<OfficeSceneConfig>(VIRTUAL_OFFICE_SCENES[0]);
   const [activeHotspot, setActiveHotspot] = useState<OfficeHotspot | null>(null);
   const reducedMotion = useReducedMotion();
+
+  // Register Service Worker for persistent 3D & static asset caching
+  useEffect(() => {
+    if (typeof window !== "undefined" && "serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/sw.js").catch(() => {
+        // Non-fatal if SW registration fails in restricted environments
+      });
+    }
+  }, []);
+
+  // Defer mounting the heavy 3D stage until after first paint/idle so landing page & nav links stay instant
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const ric = (window as Window & { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number }).requestIdleCallback;
+    if (ric) {
+      const id = ric(() => setStageMounted(true), { timeout: 300 });
+      return () => {
+        const cic = (window as Window & { cancelIdleCallback?: (id: number) => void }).cancelIdleCallback;
+        if (cic) cic(id);
+      };
+    }
+    const timer = window.setTimeout(() => setStageMounted(true), 120);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   // Protect against fast scroll / trackpad runaway flicks so all stations & narrative remain paced & visible
   useEffect(() => {
@@ -202,31 +227,33 @@ export function HomeExperience() {
         </div>
       )}
 
-      {/* 2. Persistent 3D Virtual Headquarters Scene & Camera */}
-      <PersistentStage
-        scrollProgressRef={scrollProgressRef}
-        exploreMode={exploreMode}
-        timeMode={timeMode}
-        onExitExplore={() => setExploreMode(false)}
-        onSceneReady={() => setSceneReady(true)}
-        onSelectHotspot={handleSelectHotspot}
-        onSelectProduct={(productId) => {
-          if (productId === "contact-kiosk") {
-            setActiveHotspot({
-              id: "contact-kiosk",
-              title: "Contact SkillForge",
-              category: "contact",
-              description: "Start a conversation or schedule a discovery call.",
-              tags: [],
-              position: [16.5, 1.0, -53.2],
-            });
-          } else if (productId === "expensemate") {
-            router.push("/products/expense-mate");
-          } else {
-            router.push(`/products/${productId}`);
-          }
-        }}
-      />
+      {/* 2. Persistent 3D Virtual Headquarters Scene & Camera (deferred until idle) */}
+      {stageMounted && (
+        <PersistentStage
+          scrollProgressRef={scrollProgressRef}
+          exploreMode={exploreMode}
+          timeMode={timeMode}
+          onExitExplore={() => setExploreMode(false)}
+          onSceneReady={() => setSceneReady(true)}
+          onSelectHotspot={handleSelectHotspot}
+          onSelectProduct={(productId) => {
+            if (productId === "contact-kiosk") {
+              setActiveHotspot({
+                id: "contact-kiosk",
+                title: "Contact SkillForge",
+                category: "contact",
+                description: "Start a conversation or schedule a discovery call.",
+                tags: [],
+                position: [16.5, 1.0, -53.2],
+              });
+            } else if (productId === "expensemate") {
+              router.push("/products/expense-mate");
+            } else {
+              router.push(`/products/${productId}`);
+            }
+          }}
+        />
+      )}
 
       {/* 3. Game-Style Interactive HUD (Discreet Logo, Progress Tracker, Narrative Subtitles, Controls) */}
       <VirtualOfficeHUD

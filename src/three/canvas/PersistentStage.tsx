@@ -1,6 +1,6 @@
 "use client";
 
-import React, { Suspense, useEffect, useRef } from "react";
+import React, { Suspense, useEffect, useRef, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import * as THREE from "three";
 import { VirtualOfficeScene } from "@/three/office/VirtualOfficeScene";
@@ -10,6 +10,7 @@ import { WebGLFallback } from "@/three/canvas/WebGLFallback";
 import { useWebGLSupport } from "@/hooks/useWebGLSupport";
 import { useDeviceTier } from "@/hooks/useDeviceTier";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { loadingStateManager } from "@/three/loading/loadingState";
 
 interface PersistentStageProps {
   scrollProgressRef: React.MutableRefObject<number>;
@@ -34,6 +35,70 @@ export default function PersistentStage({
   const deviceTier = useDeviceTier();
   const reducedMotion = useReducedMotion();
   const pointerRef = useRef({ x: 0, y: 0 });
+  const [tabHidden, setTabHidden] = useState(false);
+
+  useEffect(() => {
+    loadingStateManager.setPhase("PREPARING", 5, "Checking WebGL & cached assets...");
+
+    const manager = THREE.DefaultLoadingManager;
+    const prevOnStart = manager.onStart;
+    const prevOnProgress = manager.onProgress;
+    const prevOnLoad = manager.onLoad;
+    const prevOnError = manager.onError;
+
+    manager.onStart = (url, itemsLoaded, itemsTotal) => {
+      prevOnStart?.(url, itemsLoaded, itemsTotal);
+      loadingStateManager.setPhase("DOWNLOADING", 10, "Downloading 3D campus assets...", {
+        assetsLoaded: itemsLoaded,
+        assetsTotal: itemsTotal,
+      });
+    };
+
+    manager.onProgress = (url, itemsLoaded, itemsTotal) => {
+      prevOnProgress?.(url, itemsLoaded, itemsTotal);
+      const ratio = itemsTotal > 0 ? itemsLoaded / itemsTotal : 0;
+      const pct = 10 + Math.round(ratio * 45); // 10% -> 55%
+      loadingStateManager.setPhase(
+        ratio < 0.7 ? "DOWNLOADING" : "DECODING",
+        pct,
+        ratio < 0.7
+          ? `Loading campus assets (${itemsLoaded}/${itemsTotal})...`
+          : "Decoding models & textures...",
+        {
+          assetsLoaded: itemsLoaded,
+          assetsTotal: itemsTotal,
+        }
+      );
+    };
+
+    manager.onLoad = () => {
+      prevOnLoad?.();
+      loadingStateManager.setPhase("PARSING", 60, "Constructing 3D scene graph...");
+    };
+
+    manager.onError = (url) => {
+      prevOnError?.(url);
+      // Only log; individual non-critical assets shouldn't brick the whole experience
+      if (process.env.NODE_ENV === "development") {
+        console.warn("[SkillForge 3D] Asset failed to load:", url);
+      }
+    };
+
+    return () => {
+      manager.onStart = prevOnStart;
+      manager.onProgress = prevOnProgress;
+      manager.onLoad = prevOnLoad;
+      manager.onError = prevOnError;
+    };
+  }, []);
+
+  useEffect(() => {
+    const onVisibilityChange = () => {
+      setTabHidden(document.hidden);
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    return () => document.removeEventListener("visibilitychange", onVisibilityChange);
+  }, []);
 
   useEffect(() => {
     const handlePointerMove = (e: PointerEvent) => {
@@ -59,6 +124,7 @@ export default function PersistentStage({
       }`}
     >
       <Canvas
+        frameloop={tabHidden ? "never" : "always"}
         dpr={deviceTier === "mobile" ? [1, 1.2] : [1, 1.35]}
         camera={{ position: [0, 2.2, 16], fov: 46, near: 0.1, far: 140 }}
         shadows={false}
