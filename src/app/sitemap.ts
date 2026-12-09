@@ -34,7 +34,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/services/software-development",
     "/services/ai-data-solutions",
     "/services/digital-marketing",
-    "/services/embedded-iot",
+    "/services/embedded-systems",
     "/services/cloud-infrastructure",
   ];
 

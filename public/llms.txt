@@ -10,7 +10,7 @@
 ## Core Services
 - [Software & Platforms](https://skillforgetechnology.app/services/software-development): Custom software, enterprise ERP/CRM, SaaS, web, and mobile application development.
 - [AI & Data Solutions](https://skillforgetechnology.app/services/ai-data-solutions): Machine learning, generative AI, AI agents, computer vision, and intelligent automation.
-- [Embedded & IoT](https://skillforgetechnology.app/services/embedded-iot): ESP32/STM32 firmware, industrial IoT monitoring, custom hardware, and RFID/NFC integration.
+- [Embedded & IoT](https://skillforgetechnology.app/services/embedded-systems): ESP32/STM32 firmware, industrial IoT monitoring, custom hardware, and RFID/NFC integration.
 - [Cloud & Infrastructure](https://skillforgetechnology.app/services/cloud-infrastructure): AWS, Azure, DevOps, Docker, Kubernetes, CI/CD, and cloud security.
 - [Digital Marketing](https://skillforgetechnology.app/services/digital-marketing): Technical SEO, search strategy, Google Ads, and brand growth.
 

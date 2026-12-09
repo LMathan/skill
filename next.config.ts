@@ -21,17 +21,17 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/services/iot-embedded",
-        destination: "/services/embedded-iot",
+        destination: "/services/embedded-systems",
         permanent: true,
       },
       {
-        source: "/services/embedded-systems",
-        destination: "/services/embedded-iot",
+        source: "/services/embedded-iot",
+        destination: "/services/embedded-systems",
         permanent: true,
       },
       {
         source: "/services/automation-iot",
-        destination: "/services/embedded-iot",
+        destination: "/services/embedded-systems",
         permanent: true,
       },
       {

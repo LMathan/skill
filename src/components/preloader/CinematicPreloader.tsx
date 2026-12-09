@@ -45,7 +45,7 @@ const BOTTOM_SERVICES = [
     icon: Megaphone,
   },
   {
-    href: "/services/embedded-iot",
+    href: "/services/embedded-systems",
     title: "Embedded & IoT",
     subtitle: "Firmware, IoT, automation & RFID",
     icon: Layers,
