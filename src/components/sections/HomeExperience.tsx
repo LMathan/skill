@@ -44,20 +44,8 @@ export function HomeExperience() {
     }
   }, []);
 
-  // Defer mounting the heavy 3D stage until after first paint/idle so landing page & nav links stay instant
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    const ric = (window as Window & { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number }).requestIdleCallback;
-    if (ric) {
-      const id = ric(() => setStageMounted(true), { timeout: 300 });
-      return () => {
-        const cic = (window as Window & { cancelIdleCallback?: (id: number) => void }).cancelIdleCallback;
-        if (cic) cic(id);
-      };
-    }
-    const timer = window.setTimeout(() => setStageMounted(true), 120);
-    return () => window.clearTimeout(timer);
-  }, []);
+  // Mount the heavy 3D stage only on explicit user interaction (hover/click on 3D controls)
+  // so initial page load, LCP, and Lighthouse/PageSpeed never hang on WebGL/SwiftShader compilation.
 
   // Protect against fast scroll / trackpad runaway flicks so all stations & narrative remain paced & visible
   useEffect(() => {
@@ -196,6 +184,7 @@ export function HomeExperience() {
       {preloaderActive && (
         <CinematicPreloader
           isReady={sceneReady}
+          onRequest3D={() => setStageMounted(true)}
           onEnter={() => setPreloaderActive(false)}
         />
       )}

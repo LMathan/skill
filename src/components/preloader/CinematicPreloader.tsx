@@ -22,6 +22,7 @@ import { useLoadingState } from "@/three/loading/loadingState";
 interface CinematicPreloaderProps {
   onEnter: () => void;
   isReady?: boolean;
+  onRequest3D?: () => void;
 }
 
 const BOTTOM_SERVICES = [
@@ -57,23 +58,39 @@ const BOTTOM_SERVICES = [
   },
 ];
 
-export function CinematicPreloader({ onEnter, isReady = false }: CinematicPreloaderProps) {
+export function CinematicPreloader({ onEnter, isReady = false, onRequest3D }: CinematicPreloaderProps) {
   const loadingState = useLoadingState();
   const [dismissed, setDismissed] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const autoEnterTriggeredRef = useRef(false);
 
   const canEnter = isReady && loadingState.phase === "READY";
+  const isIdle = loadingState.phase === "IDLE";
+  const isError = loadingState.phase === "ERROR";
   const displayPercent = canEnter ? 100 : Math.min(99, loadingState.progress);
+  const autoEnterOnReadyRef = useRef(false);
 
   const handleEnterClick = useCallback(() => {
-    if (!canEnter || autoEnterTriggeredRef.current) return;
+    if (autoEnterTriggeredRef.current) return;
+    if (isIdle || isError) {
+      autoEnterOnReadyRef.current = true;
+      onRequest3D?.();
+      return;
+    }
+    if (!canEnter) return;
     autoEnterTriggeredRef.current = true;
     setDismissed(true);
     setTimeout(() => {
       onEnter();
     }, 500);
-  }, [canEnter, onEnter]);
+  }, [canEnter, isIdle, isError, onEnter, onRequest3D]);
+
+  React.useEffect(() => {
+    if (canEnter && autoEnterOnReadyRef.current && !autoEnterTriggeredRef.current) {
+      autoEnterOnReadyRef.current = false;
+      handleEnterClick();
+    }
+  }, [canEnter, handleEnterClick]);
 
   if (dismissed) {
     return (
@@ -171,7 +188,7 @@ export function CinematicPreloader({ onEnter, isReady = false }: CinematicPreloa
         {/* Background Campus Image */}
         <div className="pointer-events-none absolute inset-0 z-0">
           <Image
-            src="/images/SkillForge Innovation Campus Exterior.png"
+            src="/images/skillforge-campus-exterior.webp"
             alt="SkillForge Innovation Campus"
             fill
             sizes="100vw"
@@ -224,9 +241,9 @@ export function CinematicPreloader({ onEnter, isReady = false }: CinematicPreloa
               <button
                 type="button"
                 onClick={handleEnterClick}
-                disabled={!canEnter}
+                disabled={!canEnter && !isIdle && !isError}
                 className={`inline-flex items-center justify-center gap-2.5 w-full sm:w-[324px] h-[56px] rounded-[10px] text-[17px] font-semibold text-white shadow-[0_12px_28px_rgba(21,94,239,0.28)] transition-all ${
-                  canEnter
+                  canEnter || isIdle || isError
                     ? "bg-[#155EEF] hover:bg-[#1249C7] cursor-pointer"
                     : "bg-[#155EEF]/85 cursor-wait"
                 }`}
@@ -253,11 +270,17 @@ export function CinematicPreloader({ onEnter, isReady = false }: CinematicPreloa
                 <div className="flex h-5 w-5 items-center justify-center rounded-full bg-[#155EEF] text-white">
                   <Check className="h-3 w-3 stroke-[3]" />
                 </div>
+              ) : isIdle ? (
+                <Box className="h-5 w-5 text-[#155EEF]" />
               ) : (
                 <div className="h-5 w-5 rounded-full border-2 border-[#155EEF] border-t-transparent animate-spin" />
               )}
               <h2 className="text-[19px] font-bold text-[#111827]">
-                {canEnter ? "Your experience is ready" : "Preparing your experience"}
+                {canEnter
+                  ? "Your experience is ready"
+                  : isIdle
+                  ? "Interactive 3D Campus"
+                  : "Preparing your experience"}
               </h2>
             </div>
 
@@ -274,24 +297,34 @@ export function CinematicPreloader({ onEnter, isReady = false }: CinematicPreloa
             </div>
 
             <p className="mt-2.5 text-[13px] text-[#64748B]">
-              {canEnter ? "3D campus environment ready" : "Loading campus environment..."}
+              {canEnter
+                ? "3D campus environment ready"
+                : isIdle
+                ? "Click below to load & enter 3D"
+                : loadingState.message}
             </p>
 
             <button
               type="button"
               onClick={handleEnterClick}
-              disabled={!canEnter}
+              disabled={!canEnter && !isIdle && !isError}
               className={`mt-4 flex w-full h-[48px] items-center justify-between rounded-[10px] px-4 text-[15px] font-semibold transition-all ${
-                canEnter
+                canEnter || isIdle || isError
                   ? "bg-[#155EEF] text-white hover:bg-[#1249C7] cursor-pointer shadow-sm"
                   : "bg-[#CBD5E1] text-white/90 cursor-not-allowed"
               }`}
             >
               <span className="inline-flex items-center gap-2">
                 <Box className="h-4 w-4" />
-                <span>Enter 3D Experience</span>
+                <span>
+                  {isError
+                    ? "Retry 3D Experience"
+                    : isIdle
+                    ? "Load & Enter 3D Experience"
+                    : "Enter 3D Experience"}
+                </span>
               </span>
-              {canEnter ? (
+              {canEnter || isIdle || isError ? (
                 <ArrowRight className="h-4 w-4" />
               ) : (
                 <Lock className="h-4 w-4" />
