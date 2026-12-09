@@ -25,6 +25,21 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/services/embedded-systems",
+        destination: "/services/embedded-iot",
+        permanent: true,
+      },
+      {
+        source: "/services/automation-iot",
+        destination: "/services/embedded-iot",
+        permanent: true,
+      },
+      {
+        source: "/services/digital-solutions",
+        destination: "/services/digital-marketing",
+        permanent: true,
+      },
+      {
         source: "/services/ai-solutions",
         destination: "/services/ai-data-solutions",
         permanent: true,
