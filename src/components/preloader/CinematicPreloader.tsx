@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState, useRef, useCallback } from "react";
+import React, { useState, useRef, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -10,14 +10,12 @@ import {
   Layers,
   Cloud,
   ArrowRight,
-  ArrowUpRight,
   Box,
   Lock,
   Check,
-  Menu,
-  X,
 } from "lucide-react";
 import { useLoadingState } from "@/three/loading/loadingState";
+import { GlobalNavbar } from "@/components/navigation/GlobalNavbar";
 
 interface CinematicPreloaderProps {
   onEnter: () => void;
@@ -61,7 +59,6 @@ const BOTTOM_SERVICES = [
 export function CinematicPreloader({ onEnter, isReady = false, onRequest3D }: CinematicPreloaderProps) {
   const loadingState = useLoadingState();
   const [dismissed, setDismissed] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const autoEnterTriggeredRef = useRef(false);
 
   const canEnter = isReady && loadingState.phase === "READY";
@@ -107,81 +104,8 @@ export function CinematicPreloader({ onEnter, isReady = false, onRequest3D }: Ci
       aria-label="SkillForge Technologies Landing"
       className="fixed inset-0 z-50 flex flex-col overflow-y-auto lg:overflow-hidden bg-[#F8FAFF] text-[#111827] select-none"
     >
-      {/* 1. HEADER (80px desktop, 72px laptop, 68px tablet, 64px mobile) */}
-      <header className="relative z-30 h-[64px] md:h-[68px] lg:h-[72px] xl:h-[80px] w-full shrink-0 border-b border-[#E5EAF2] bg-white/[0.97] backdrop-blur-md">
-        <div className="flex h-full w-full items-center justify-between px-5 md:px-8 lg:px-10 xl:px-16">
-          <Link href="/" className="inline-flex items-center shrink-0">
-            <Image
-              src="/logo/logo.png"
-              alt="SkillForge Technologies"
-              width={195}
-              height={52}
-              className="w-[135px] md:w-[155px] lg:w-[195px] h-auto object-contain"
-              priority
-            />
-          </Link>
-
-          <nav
-            aria-label="Primary Navigation"
-            className="hidden lg:flex items-center gap-[32px] xl:gap-[42px] text-[16px] font-medium text-[#111827]"
-          >
-            <Link href="/services" className="hover:text-[#155EEF] transition-colors">
-              Services
-            </Link>
-            <Link href="/products" className="hover:text-[#155EEF] transition-colors">
-              Products
-            </Link>
-            <Link href="/case-studies" className="hover:text-[#155EEF] transition-colors">
-              Case Studies
-            </Link>
-            <Link href="/about" className="hover:text-[#155EEF] transition-colors">
-              About
-            </Link>
-            <Link href="/contact" className="hover:text-[#155EEF] transition-colors">
-              Contact
-            </Link>
-          </nav>
-
-          <div className="flex items-center gap-3">
-            <Link
-              href="/contact"
-              className="hidden sm:inline-flex items-center justify-center gap-1.5 w-[150px] xl:w-[176px] h-[44px] xl:h-[48px] rounded-[10px] bg-[#155EEF] text-[15px] xl:text-[16px] font-semibold text-white hover:bg-[#1249C7] transition-colors"
-            >
-              <span>Let&apos;s Talk</span>
-              <ArrowUpRight className="h-4 w-4" />
-            </Link>
-
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="lg:hidden inline-flex h-11 w-11 items-center justify-center rounded-[10px] border border-[#DCE5F2] bg-white text-[#111827]"
-              aria-label="Toggle Menu"
-            >
-              {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-            </button>
-          </div>
-        </div>
-
-        {/* Mobile / Tablet Dropdown Menu */}
-        {mobileMenuOpen && (
-          <div className="lg:hidden absolute inset-x-0 top-full border-b border-[#E5EAF2] bg-white px-5 py-4 shadow-lg">
-            <nav className="flex flex-col gap-3 text-[16px] font-medium text-[#111827]">
-              <Link href="/services" className="py-1.5 hover:text-[#155EEF]">Services</Link>
-              <Link href="/products" className="py-1.5 hover:text-[#155EEF]">Products</Link>
-              <Link href="/case-studies" className="py-1.5 hover:text-[#155EEF]">Case Studies</Link>
-              <Link href="/about" className="py-1.5 hover:text-[#155EEF]">About</Link>
-              <Link href="/contact" className="py-1.5 hover:text-[#155EEF]">Contact</Link>
-              <Link
-                href="/contact"
-                className="mt-1 inline-flex h-11 items-center justify-center gap-1.5 rounded-[10px] bg-[#155EEF] text-white font-semibold"
-              >
-                <span>Let&apos;s Talk</span>
-                <ArrowUpRight className="h-4 w-4" />
-              </Link>
-            </nav>
-          </div>
-        )}
-      </header>
+      {/* 1. HEADER (Unified GlobalNavbar) */}
+      <GlobalNavbar position="relative" />
 
       {/* 2. HERO SECTION (Remaining viewport height on desktop) */}
       <section className="relative flex-1 min-h-[calc(100svh-64px)] lg:h-[calc(100svh-80px)] w-full flex flex-col justify-between">
@@ -264,7 +188,7 @@ export function CinematicPreloader({ onEnter, isReady = false, onRequest3D }: Ci
           </div>
 
           {/* Right Floating 3D Experience Loading Panel */}
-          <div className="mt-8 lg:mt-0 lg:absolute lg:right-[40px] xl:right-[48px] lg:top-[48%] lg:-translate-y-1/2 w-full max-w-[420px] lg:w-[370px] xl:w-[410px] rounded-[18px] border border-white/90 bg-white/[0.96] p-[18px] lg:p-[28px] shadow-[0_18px_55px_rgba(15,23,42,0.14)] backdrop-blur-[18px]">
+          <div className="mt-8 lg:mt-0 lg:absolute lg:right-[40px] xl:right-[48px] lg:top-[56%] lg:-translate-y-1/2 w-full max-w-[420px] lg:w-[370px] xl:w-[410px] rounded-[18px] border border-white/90 bg-white/[0.96] p-[18px] lg:p-[28px] shadow-[0_18px_55px_rgba(15,23,42,0.14)] backdrop-blur-[18px]">
             <div className="flex items-center gap-2.5">
               {canEnter ? (
                 <div className="flex h-5 w-5 items-center justify-center rounded-full bg-[#155EEF] text-white">
