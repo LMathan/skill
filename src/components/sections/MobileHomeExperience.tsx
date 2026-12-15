@@ -17,7 +17,9 @@ import {
   PenTool,
   Terminal,
   Rocket,
+  Loader2,
 } from "lucide-react";
+import { useLoadingState } from "@/three/loading/loadingState";
 
 interface MobileHomeExperienceProps {
   onRequest3D?: () => void;
@@ -153,6 +155,12 @@ const PROCESS_STEPS = [
 ] as const;
 
 export function MobileHomeExperience({ onRequest3D }: MobileHomeExperienceProps) {
+  const loadingState = useLoadingState();
+  const is3DLoading =
+    loadingState.phase !== "IDLE" &&
+    loadingState.phase !== "READY" &&
+    loadingState.phase !== "ERROR";
+  const is3DReady = loadingState.phase === "READY";
   return (
     <div className="lg:hidden flex flex-col bg-[#F8FAFF] text-[#111827] overflow-x-hidden">
       {/* 1. MOBILE HERO */}
@@ -206,17 +214,41 @@ export function MobileHomeExperience({ onRequest3D }: MobileHomeExperienceProps)
 
         {/* Optional 3D Campus Entry (Never auto-loads on mobile) */}
         {onRequest3D && (
-          <button
-            type="button"
-            onClick={onRequest3D}
-            className="mt-4 flex w-full items-center justify-between rounded-[12px] border border-[#DCE5F2] bg-[#F8FAFF] px-4 py-3 text-left"
-          >
-            <span className="flex items-center gap-2.5 text-[14px] font-semibold text-[#111827]">
-              <Box className="h-4 w-4 text-[#155EEF]" />
-              <span>Optional: Launch 3D Campus</span>
-            </span>
-            <ArrowRight className="h-4 w-4 text-[#155EEF]" />
-          </button>
+          <div className="mt-4 rounded-[12px] border border-[#DCE5F2] bg-[#F8FAFF] p-3.5">
+            <button
+              type="button"
+              onClick={onRequest3D}
+              disabled={is3DLoading}
+              className="flex w-full items-center justify-between text-left disabled:cursor-wait"
+            >
+              <span className="flex items-center gap-2.5 text-[14px] font-semibold text-[#111827]">
+                {is3DLoading ? (
+                  <Loader2 className="h-4 w-4 animate-spin text-[#155EEF]" />
+                ) : (
+                  <Box className="h-4 w-4 text-[#155EEF]" />
+                )}
+                <span>
+                  {is3DReady
+                    ? "Enter 3D Campus"
+                    : is3DLoading
+                    ? `Loading 3D Campus (${loadingState.progress}%)`
+                    : "Optional: Launch 3D Campus"}
+                </span>
+              </span>
+              <ArrowRight className="h-4 w-4 text-[#155EEF]" />
+            </button>
+            {is3DLoading && (
+              <div className="mt-2.5">
+                <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#DCE5F2]">
+                  <div
+                    className="h-full rounded-full bg-[#155EEF] transition-all duration-300"
+                    style={{ width: `${loadingState.progress}%` }}
+                  />
+                </div>
+                <p className="mt-1.5 text-[12px] text-[#64748B]">{loadingState.message}</p>
+              </div>
+            )}
+          </div>
         )}
       </section>
 

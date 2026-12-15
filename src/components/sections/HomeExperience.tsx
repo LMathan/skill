@@ -189,9 +189,22 @@ export function HomeExperience() {
         />
       )}
 
-      {/* Time-of-Day Tester Dropdown */}
+      {/* Time-of-Day Tester Dropdown & Exit 3D Button (Desktop & Mobile) */}
       {!preloaderActive && (
-        <div className="fixed top-24 left-6 z-40">
+        <>
+          <div className="fixed top-20 right-4 sm:top-20 sm:right-6 z-50">
+            <button
+              type="button"
+              onClick={() => {
+                setExploreMode(false);
+                setPreloaderActive(true);
+              }}
+              className="inline-flex items-center gap-2 rounded-full border border-slate-200/90 bg-white/95 px-4 py-2 text-xs sm:text-sm font-semibold text-slate-800 shadow-md backdrop-blur-md hover:bg-slate-50 cursor-pointer"
+            >
+              <span>Exit 3D</span>
+            </button>
+          </div>
+          <div className="fixed top-24 left-6 z-40">
           <select
             aria-label="Test Time of Day"
             value={timeMode}
@@ -213,7 +226,8 @@ export function HomeExperience() {
             <option value="evening">Evening (Sunset + Lights)</option>
             <option value="night">Night (Moon + Lights)</option>
           </select>
-        </div>
+          </div>
+        </>
       )}
 
       {/* 2. Persistent 3D Virtual Headquarters Scene & Camera (deferred until idle) */}
