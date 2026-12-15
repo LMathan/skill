@@ -8,6 +8,7 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 
 const GLOBAL_NAV_LINKS = [
   { label: "Services", href: "/services" },
+  { label: "Project Center", href: "/project-center" },
   { label: "Products", href: "/products" },
   { label: "Case Studies", href: "/case-studies" },
   { label: "About", href: "/about" },

@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { agencyCaseStudies } from "@/data/agencyData";
+import { PROJECT_CENTER_SERVICES } from "@/data/projectCenter";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://skillforgetechnology.app";
@@ -78,6 +79,30 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency: "monthly" as const,
       priority: 0.8,
+    })),
+    {
+      url: `${baseUrl}/project-center`,
+      lastModified,
+      changeFrequency: "weekly" as const,
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/project-center/college-partnerships`,
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/project-center/contact`,
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    },
+    ...PROJECT_CENTER_SERVICES.map((srv) => ({
+      url: `${baseUrl}/project-center/${srv.slug}`,
+      lastModified,
+      changeFrequency: "weekly" as const,
+      priority: 0.85,
     })),
   ];
 }

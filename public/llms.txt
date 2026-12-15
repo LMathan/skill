@@ -24,3 +24,19 @@
 - [Case Studies](https://skillforgetechnology.app/case-studies)
 - [Engineering Blog](https://skillforgetechnology.app/blog)
 - [Contact Us](https://skillforgetechnology.app/contact)
+
+## SkillForge Technologies – Engineering Project Center
+- Overview: Dedicated student & academic engineering innovation vertical operating at the same Perundurai, Tamil Nadu location as SkillForge Technologies.
+- Landing Page: https://skillforgetechnology.app/project-center
+- Final Year Projects: https://skillforgetechnology.app/project-center/final-year-projects
+- Mini Projects: https://skillforgetechnology.app/project-center/mini-projects
+- AI & ML Projects: https://skillforgetechnology.app/project-center/ai-ml-projects
+- IoT & Embedded Projects: https://skillforgetechnology.app/project-center/iot-embedded-projects
+- Biomedical Projects: https://skillforgetechnology.app/project-center/biomedical-projects
+- Robotics & Automation: https://skillforgetechnology.app/project-center/robotics-automation-projects
+- Workshops & Training: https://skillforgetechnology.app/project-center/workshops
+- Student Internships: https://skillforgetechnology.app/project-center/internships
+- Hardware Kits: https://skillforgetechnology.app/project-center/hardware-kits
+- Research & Prototyping: https://skillforgetechnology.app/project-center/research-prototyping
+- College Partnerships: https://skillforgetechnology.app/project-center/college-partnerships
+- Project Center Contact: https://skillforgetechnology.app/project-center/contact
