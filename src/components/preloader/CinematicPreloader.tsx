@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { useLoadingState } from "@/three/loading/loadingState";
 import { GlobalNavbar } from "@/components/navigation/GlobalNavbar";
+import { MobileHomeExperience } from "@/components/sections/MobileHomeExperience";
 
 interface CinematicPreloaderProps {
   onEnter: () => void;
@@ -107,8 +108,11 @@ export function CinematicPreloader({ onEnter, isReady = false, onRequest3D }: Ci
       {/* 1. HEADER (Unified GlobalNavbar) */}
       <GlobalNavbar position="relative" />
 
-      {/* 2. HERO SECTION (Remaining viewport height on desktop) */}
-      <section className="relative flex-1 min-h-[calc(100svh-64px)] lg:h-[calc(100svh-80px)] w-full flex flex-col justify-between">
+      {/* 2A. MOBILE-FIRST EXPERIENCE (< 1024px) */}
+      <MobileHomeExperience onRequest3D={handleEnterClick} />
+
+      {/* 2B. DESKTOP HERO SECTION (1024px+ — Unchanged) */}
+      <section className="hidden lg:flex relative flex-1 lg:h-[calc(100svh-80px)] w-full flex-col justify-between">
         {/* Background Campus Image */}
         <div className="pointer-events-none absolute inset-0 z-0">
           <Image
