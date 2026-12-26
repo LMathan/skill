@@ -42,6 +42,7 @@ export default function CampusConnectDashboardPage() {
   const [data, setData] = useState<DashboardData | null>(null);
   const [projects, setProjects] = useState<ProjectEnquiry[]>([]);
   const [loading, setLoading] = useState(true);
+  const [signOutOpen, setSignOutOpen] = useState(false);
 
   // Project Enquiry Form State
   const [enquiryType, setEnquiryType] = useState<
@@ -145,7 +146,7 @@ export default function CampusConnectDashboardPage() {
             </Link>
             <button
               type="button"
-              onClick={handleLogout}
+              onClick={() => setSignOutOpen(true)}
               className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-white px-4 text-xs sm:text-sm font-semibold text-[#101828] hover:bg-slate-50 cursor-pointer"
             >
               <LogOut className="h-4 w-4" />
@@ -342,6 +343,42 @@ export default function CampusConnectDashboardPage() {
           )}
         </section>
       </div>
+
+      {/* Sign Out Confirmation Modal */}
+      {signOutOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Confirm Sign Out"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-xs"
+        >
+          <div className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-2xl">
+            <h2 className="text-lg font-bold text-[#101828]">Sign Out?</h2>
+            <p className="mt-1.5 text-sm text-[#64748B]">
+              Are you sure you want to sign out of your SkillForge Campus Connect account?
+            </p>
+            <div className="mt-5 flex gap-3">
+              <button
+                type="button"
+                onClick={() => setSignOutOpen(false)}
+                className="inline-flex h-11 flex-1 items-center justify-center rounded-xl border border-[#E2E8F0] bg-[#F5F8FC] text-sm font-semibold text-[#101828] cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setSignOutOpen(false);
+                  void handleLogout();
+                }}
+                className="inline-flex h-11 flex-1 items-center justify-center rounded-xl bg-[#155EEF] text-sm font-semibold text-white hover:bg-blue-600 cursor-pointer"
+              >
+                Sign Out
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </main>
   );
 }

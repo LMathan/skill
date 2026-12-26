@@ -21,7 +21,6 @@ import { ProcessStepCard } from "@/components/campus-connect/ProcessStepCard";
 import { CommissionCalculator } from "@/components/campus-connect/CommissionCalculator";
 import { ReferralJourney } from "@/components/campus-connect/ReferralJourney";
 import { CampusConnectFaq } from "@/components/campus-connect/CampusConnectFaq";
-import { ShareCampusConnectButton } from "@/components/campus-connect/ShareCampusConnectButton";
 
 export const metadata: Metadata = {
   title: "SkillForge Campus Connect | Refer. Build. Earn.",
@@ -87,7 +86,6 @@ export default function CampusConnectPage() {
               >
                 <span>See How It Works</span>
               </a>
-              <ShareCampusConnectButton />
             </div>
 
             {/* Supporting Mini-Flow */}
