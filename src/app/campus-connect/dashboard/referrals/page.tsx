@@ -58,10 +58,8 @@ export default function ReferAndEarnPage() {
     );
   }
 
-  const referralUrl =
-    typeof window !== "undefined"
-      ? `${window.location.origin}/campus-connect/register?ref=${data.student.referralCode}`
-      : `https://skillforgetechnology.app/campus-connect/register?ref=${data.student.referralCode}`;
+  const referralUrl = `https://skillforgetechnology.app/campus-connect/register?ref=${data.student.referralCode}`;
+  const personalShareText = `Hey! I'm using SkillForge Technologies for engineering projects (IoT & Embedded, AI/ML, Biomedical, Robotics, and Software). If you need guidance or want to build a working prototype, you can submit your project requirements using my personal invitation link: ${referralUrl} — ${data.student.fullName}`;
 
   const copyLink = () => {
     navigator.clipboard.writeText(referralUrl);
@@ -72,8 +70,8 @@ export default function ReferAndEarnPage() {
   const nativeShare = () => {
     if (navigator.share) {
       void navigator.share({
-        title: "SkillForge Campus Connect",
-        text: `Build your engineering project with SkillForge! Register using my referral link:`,
+        title: `SkillForge Engineering Projects | Shared by ${data.student.fullName}`,
+        text: personalShareText,
         url: referralUrl,
       });
     } else {
@@ -117,9 +115,7 @@ export default function ReferAndEarnPage() {
             </button>
 
             <a
-              href={`https://wa.me/?text=${encodeURIComponent(
-                `Build your engineering project with SkillForge! Register here: ${referralUrl}`
-              )}`}
+              href={`https://wa.me/?text=${encodeURIComponent(personalShareText)}`}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex h-11 items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 text-xs sm:text-sm font-semibold text-emerald-800"

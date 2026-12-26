@@ -21,20 +21,29 @@ import { ProcessStepCard } from "@/components/campus-connect/ProcessStepCard";
 import { CommissionCalculator } from "@/components/campus-connect/CommissionCalculator";
 import { ReferralJourney } from "@/components/campus-connect/ReferralJourney";
 import { CampusConnectFaq } from "@/components/campus-connect/CampusConnectFaq";
+import { ShareCampusConnectButton } from "@/components/campus-connect/ShareCampusConnectButton";
 
 export const metadata: Metadata = {
-  title: "SkillForge Campus Connect | Build. Refer. Earn.",
+  title: "SkillForge Campus Connect | Refer. Build. Earn.",
   description:
-    "Join SkillForge Campus Connect — our student referral and campus ambassador program. Refer engineering students for projects and earn 5% commission on verified collected revenue.",
+    "Connect with engineering students, discover project opportunities and earn 5% commission on eligible verified project payments.",
   alternates: {
     canonical: "https://skillforgetechnology.app/campus-connect",
   },
   openGraph: {
-    title: "SkillForge Campus Connect | Build. Refer. Earn.",
+    title: "SkillForge Campus Connect | Refer. Build. Earn.",
     description:
-      "Your Network. Your Opportunity. Refer engineering students and earn 5% commission on verified project revenue.",
+      "Connect with engineering students, discover project opportunities and earn 5% commission on eligible verified project payments.",
     url: "https://skillforgetechnology.app/campus-connect",
     type: "website",
+    images: ["https://skillforgetechnology.app/campus-connect/opengraph-image"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "SkillForge Campus Connect | Refer. Build. Earn.",
+    description:
+      "Connect with engineering students, discover project opportunities and earn 5% commission on eligible verified project payments.",
+    images: ["https://skillforgetechnology.app/campus-connect/opengraph-image"],
   },
 };
 
@@ -78,6 +87,7 @@ export default function CampusConnectPage() {
               >
                 <span>See How It Works</span>
               </a>
+              <ShareCampusConnectButton />
             </div>
 
             {/* Supporting Mini-Flow */}

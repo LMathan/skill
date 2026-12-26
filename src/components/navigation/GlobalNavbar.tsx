@@ -38,7 +38,7 @@ export function GlobalNavbar({ position = "fixed" }: GlobalNavbarProps) {
         className={`${position === "fixed" ? "fixed top-0 left-0 right-0" : "relative"
           } z-50 h-[64px] md:h-[68px] lg:h-[72px] xl:h-[80px] w-full border-b border-[#E5EAF2] bg-white/[0.97] backdrop-blur-md`}
       >
-        <div className="mx-auto flex h-full w-full items-center justify-between px-5 md:px-8 lg:px-[40px] xl:px-8 2xl:px-[64px]">
+        <div className="mx-auto flex h-full w-full items-center justify-between gap-4 px-5 md:px-8 lg:px-[40px] xl:px-8 2xl:px-[64px]">
           <div className="flex items-center shrink-0">
             <Link href="/" className="flex items-center shrink-0">
               <Image
@@ -52,10 +52,10 @@ export function GlobalNavbar({ position = "fixed" }: GlobalNavbarProps) {
             </Link>
             {isCampusConnect && (
               <>
-                <span className="mx-2 min-[390px]:mx-3 h-7 w-px bg-[#CBD5E1]" />
+                <span className="hidden 2xl:block mx-2 min-[390px]:mx-3 h-7 w-px bg-[#CBD5E1]" />
                 <Link
                   href="/campus-connect"
-                  className="inline-flex items-center gap-1 min-[390px]:gap-1.5 text-xs min-[390px]:text-sm sm:text-base whitespace-nowrap font-extrabold text-[#101828]"
+                  className="hidden 2xl:inline-flex items-center gap-1 min-[390px]:gap-1.5 text-xs min-[390px]:text-sm sm:text-base whitespace-nowrap font-extrabold text-[#101828]"
                 >
                   <GraduationCap className="h-4 w-4 min-[390px]:h-5 min-[390px]:w-5 text-[#155EEF]" />
                   <span>Campus Connect</span>
