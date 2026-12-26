@@ -107,6 +107,8 @@ export function RegisterFormClient() {
           <option>Biomedical</option>
           <option>Mechanical / Mechatronics</option>
           <option>Diploma / Polytechnic</option>
+          <option>Arts &amp; Science</option>
+          <option>Other</option>
         </select>
 
         <select
@@ -119,6 +121,7 @@ export function RegisterFormClient() {
           <option>3rd Year</option>
           <option>Final Year</option>
           <option>Diploma</option>
+          <option>Other</option>
         </select>
       </div>
 

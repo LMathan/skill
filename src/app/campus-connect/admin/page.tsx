@@ -6,31 +6,33 @@ import { ArrowRight } from "lucide-react";
 import { useAdmin } from "@/components/campus-connect/admin/AdminContext";
 
 export default function AdminOverviewPage() {
-  const { enquiries, referrals, students } = useAdmin();
+  const { enquiries, students } = useAdmin();
 
-  const newEnquiries = enquiries.filter((e) => e.status === "Enquiry Submitted").length;
-  const activeProjects = enquiries.filter((e) =>
-    ["In Progress", "Payment Verified", "Project Valuation Ready"].includes(e.status)
+  const totalEnquired = enquiries.length;
+  const converted = enquiries.filter(
+    (e) =>
+      e.quoted_amount > 0 ||
+      ["Payment Verified", "In Progress", "Completed"].includes(e.status)
   ).length;
-  const verifiedRevenue = referrals
-    .filter((r) => r.status === "Payment Verified" || r.status === "Paid")
-    .reduce((sum, r) => sum + r.collectedAmount, 0);
-  const pendingCommission = referrals
-    .filter((r) => r.status === "Payment Verified")
-    .reduce((sum, r) => sum + r.commissionAmount, 0);
-  const completedPayouts = referrals
-    .filter((r) => r.status === "Paid")
-    .reduce((sum, r) => sum + r.commissionAmount, 0);
+  const paymentPending = enquiries.filter(
+    (e) => e.payment_status === "Pending" && e.status !== "Cancelled"
+  ).length;
+  const inProgress = enquiries.filter((e) => e.status === "In Progress").length;
+  const completed = enquiries.filter((e) => e.status === "Completed").length;
+  const quotedPipeline = enquiries.reduce((sum, e) => sum + (e.quoted_amount || 0), 0);
+  const collectedRevenue = enquiries
+    .filter((e) => e.payment_status === "Verified" || e.payment_status === "Paid")
+    .reduce((sum, e) => sum + (e.quoted_amount || 0), 0);
 
   const kpis = [
     { label: "Registered Students", value: String(students.length) },
-    { label: "Total Enquiries", value: String(enquiries.length) },
-    { label: "New Enquiries", value: String(newEnquiries) },
-    { label: "Active Projects", value: String(activeProjects) },
-    { label: "Referred Students", value: String(referrals.length) },
-    { label: "Verified Revenue", value: `₹${verifiedRevenue}` },
-    { label: "Pending Commission", value: `₹${pendingCommission}` },
-    { label: "Completed Payouts", value: `₹${completedPayouts}` },
+    { label: "Total Enquired", value: String(totalEnquired) },
+    { label: "Converted", value: String(converted) },
+    { label: "Payment Pending", value: String(paymentPending) },
+    { label: "In Progress", value: String(inProgress) },
+    { label: "Completed", value: String(completed) },
+    { label: "Quoted Pipeline", value: `₹${quotedPipeline}` },
+    { label: "Collected Revenue", value: `₹${collectedRevenue}` },
   ];
 
   return (
@@ -38,7 +40,7 @@ export default function AdminOverviewPage() {
       <div>
         <h1 className="text-2xl font-extrabold text-[#101828]">Overview</h1>
         <p className="text-sm text-[#64748B]">
-          Live summary of students, project enquiries, referrals, and verified payouts.
+          Live summary of registered students, project enquiries, conversions, and collections.
         </p>
       </div>
 

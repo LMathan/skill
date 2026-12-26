@@ -102,6 +102,37 @@ export async function PATCH(req: Request) {
       if (enqErr || !updatedEnq) {
         return NextResponse.json({ error: "Enquiry not found." }, { status: 404 });
       }
+
+      // Sync referral record for this student if they were referred
+      const quoted = updatedEnq.quoted_amount || 0;
+      const payStatus = updatedEnq.payment_status || "Pending";
+      const isVerified = payStatus === "Verified" || updatedEnq.status === "Payment Verified";
+      const isPaid = payStatus === "Paid";
+
+      const refStatus = isPaid
+        ? "Paid"
+        : isVerified
+        ? "Payment Verified"
+        : quoted > 0
+        ? "Validated"
+        : "Enquiry Submitted";
+
+      const collected = isPaid || isVerified ? quoted : 0;
+      const commission = isPaid || isVerified ? calculateCommission(collected) : 0;
+
+      await admin
+        .from("campus_referrals")
+        .update({
+          project_category: updatedEnq.project_category,
+          project_valuation: quoted,
+          collected_amount: collected,
+          commission_amount: commission,
+          status: refStatus,
+          ...(isPaid ? { payout_date: new Date().toISOString() } : {}),
+          updated_at: new Date().toISOString(),
+        })
+        .eq("referred_student_id", updatedEnq.student_id);
+
       return NextResponse.json({ enquiry: updatedEnq });
     }
 

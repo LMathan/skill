@@ -120,7 +120,7 @@ export default function CampusConnectPage() {
 
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 md:px-8">
         {/* SECTION A – BENEFIT STRIP */}
-        <div className="-mt-8 relative z-20">
+        <div className="mt-4 lg:-mt-8 relative z-20">
           <ReferralFeatureStrip />
         </div>
 

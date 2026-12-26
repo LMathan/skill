@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
+import React, { createContext, useCallback, useContext, useState } from "react";
 import type { ReferralRecord, ReferralStatus } from "@/lib/campusConnectStore";
 
 export interface AdminStudent {
@@ -97,39 +97,14 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
-  useEffect(() => {
-    try {
-      const saved = sessionStorage.getItem("sf_cc_admin_key");
-      if (saved) {
-        setAdminKey(saved);
-        void fetchWithKey(saved);
-      }
-    } catch {
-      // ignore storage errors
-    }
-  }, [fetchWithKey]);
-
   const unlock = async (key: string) => {
     setAdminKey(key);
-    const ok = await fetchWithKey(key);
-    if (ok) {
-      try {
-        sessionStorage.setItem("sf_cc_admin_key", key);
-      } catch {
-        // ignore
-      }
-    }
-    return ok;
+    return fetchWithKey(key);
   };
 
   const lock = () => {
     setUnlocked(false);
     setAdminKey("");
-    try {
-      sessionStorage.removeItem("sf_cc_admin_key");
-    } catch {
-      // ignore
-    }
   };
 
   const refresh = async () => {
