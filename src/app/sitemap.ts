@@ -98,6 +98,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.8,
     },
+    {
+      url: `${baseUrl}/campus-connect`,
+      lastModified,
+      changeFrequency: "weekly" as const,
+      priority: 0.85,
+    },
+    {
+      url: `${baseUrl}/campus-connect/register`,
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    },
+    {
+      url: `${baseUrl}/campus-connect/login`,
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    },
     ...PROJECT_CENTER_SERVICES.map((srv) => ({
       url: `${baseUrl}/project-center/${srv.slug}`,
       lastModified,

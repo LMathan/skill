@@ -123,6 +123,13 @@ export default function ProjectCenterPage() {
               >
                 <span>Build Your Project</span>
               </a>
+              <Link
+                href="/campus-connect"
+                className="inline-flex h-12 items-center justify-center gap-2 px-3 text-sm font-semibold text-[#155EEF] hover:underline"
+              >
+                <span>Campus Connect (Earn 5%)</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
             </div>
           </div>
 
