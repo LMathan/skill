@@ -113,6 +113,23 @@ export function GlobalNavbar({ position = "fixed" }: GlobalNavbarProps) {
               </Link>
             )}
 
+            {isCampusConnect && (
+              <div className="flex xl:hidden items-center gap-1.5">
+                <Link
+                  href="/campus-connect/login"
+                  className="inline-flex h-9 items-center justify-center rounded-full border border-[#8fb1ed] bg-white px-3 text-xs font-bold text-[#164bb5]"
+                >
+                  Login
+                </Link>
+                <Link
+                  href="/campus-connect/register"
+                  className="inline-flex h-9 items-center justify-center rounded-full bg-[#155EEF] px-3 text-xs font-bold text-white"
+                >
+                  Join
+                </Link>
+              </div>
+            )}
+
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
